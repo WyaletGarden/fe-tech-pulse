@@ -1,0 +1,1 @@
+﻿export type Crypto = Record<string, unknown>;
