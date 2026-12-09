@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { ReadingListProvider } from "@/context/ReadingListContext";
+import Navbar from "@/components/common/Navbar";
+import Footer from "@/components/common/Footer";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -25,7 +27,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
         <ReadingListProvider>
-          {children}
+          <div className="flex min-h-screen flex-col bg-gray-50 text-gray-900">
+            <Navbar />
+
+            <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-8">
+              {children}
+            </main>
+
+            <Footer />
+          </div>
         </ReadingListProvider>
       </body>
     </html>
