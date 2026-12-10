@@ -83,13 +83,14 @@ The homepage currently requests data from DummyJSON:
 
 - `GET /posts/tag-list` — topic tags
 - `GET /posts?limit=6&sortBy=views&order=desc` — six featured posts
+- `GET /posts/{id}` — article details, cached with 30-second revalidation
 
 The current data layer uses `cache: "force-cache"`. CoinPaprika is the intended provider for the future market feature; no market API request is implemented yet.
 
 ## Rendering Strategies
 
 - **Homepage (`/`): SSG — implemented.** It is a Server Component, fetches tags and featured posts in parallel, and is statically rendered.
-- **Post detail (`/post/[id]`): ISR — planned for the next phase.** The current route is a placeholder; detail fetching and revalidation are not implemented.
+- **Post detail (`/post/[id]`): ISR — implemented.** IDs 1–5 are prerendered at build time; other valid IDs are generated on demand and cached. The detail fetch revalidates after 30 seconds, and missing articles render the route's Not Found page.
 - **Market (`/market`): SSR — not fully implemented.** The current route is a placeholder without live market data.
 - **Search (`/search`): CSR — not fully implemented.** The current route is a placeholder; interactive search is not connected.
 
@@ -98,4 +99,5 @@ The current data layer uses `cache: "force-cache"`. CoinPaprika is the intended 
 - Phases 1–4: project foundation, shared components, and reading list foundation completed.
 - Phase 5: homepage SSG completed, including the hero, topic bar, featured posts, and bookmark integration.
 - Post-audit remediation: LocalStorage migration and validation, Clear All Bookmarks, shared footer, project metadata, environment example tracking, and this README have been addressed.
-- Phase 6 (post detail ISR) is the next planned phase. Phases 7–9 are not represented as completed features.
+- Phase 6: Post Detail ISR implemented with build-time prerendering for IDs 1–5, on-demand static generation for other valid IDs, 30-second revalidation, and Not Found handling.
+- Phases 7–9 are not represented as completed features.
