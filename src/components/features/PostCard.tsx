@@ -33,7 +33,7 @@ export default function PostCard({ post }: PostCardProps) {
         </h2>
       </Link>
 
-      <p className="leading-relaxed text-gray-600">
+      <p className="line-clamp-2 leading-relaxed text-gray-600">
         {excerpt}
       </p>
 

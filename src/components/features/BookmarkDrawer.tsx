@@ -10,6 +10,7 @@ export default function BookmarkDrawer() {
   const {
     bookmarks,
     removeBookmark,
+    clearAllBookmarks,
     isHydrated,
   } = useReadingList();
 
@@ -55,12 +56,25 @@ export default function BookmarkDrawer() {
             <button
               type="button"
               onClick={closeDrawer}
-              className="rounded-lg px-3 py-2 hover:bg-gray-100"
+              className="rounded-lg px-3 py-2 hover:bg-gray-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
               aria-label="Close reading list"
             >
-              ✕
+              <span aria-hidden="true">✕</span>
             </button>
           </div>
+
+          {bookmarks.length > 0 && (
+            <div className="flex justify-end border-b border-gray-100 py-3">
+              <button
+                type="button"
+                onClick={clearAllBookmarks}
+                disabled={!isHydrated || bookmarks.length === 0}
+                className="rounded-lg px-3 py-2 text-sm font-medium text-red-700 transition-colors hover:bg-red-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600 disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                Clear all bookmarks
+              </button>
+            </div>
+          )}
 
           {bookmarks.length === 0 ? (
             <div className="py-12 text-center text-gray-500">

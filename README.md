@@ -1,36 +1,101 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+﻿# TechPulse
 
-## Getting Started
+## Project Overview
 
-First, run the development server:
+TechPulse is a technology news and cryptocurrency market tracking platform built with Next.js App Router. The current implementation focuses on a statically generated homepage with featured articles, topic tags, and a browser-persisted reading list.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Technology Stack
+
+- Next.js 16.5.0 with App Router
+- React and React DOM 19.3.1
+- TypeScript
+- Tailwind CSS 4.3.3
+- pnpm 12.23.0 (the repository includes `pnpm-lock.yaml`)
+- DummyJSON Posts API for article and tag data
+- CoinPaprika is the planned market data provider; the market integration is not implemented yet
+
+## Project Structure
+
+```text
+src/
+├── app/                 # App Router pages, root layout, and global styles
+├── components/
+│   ├── common/          # Navbar and Footer
+│   ├── features/        # Homepage cards, bookmarks, hero, tags, search input
+│   └── ui/              # Shared UI elements
+├── context/             # Reading list state and LocalStorage persistence
+├── hooks/               # Reusable React hooks
+├── lib/api/             # API access and data fetching
+├── types/               # Article and cryptocurrency data types
+└── utils/               # Formatting helpers
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Prerequisites
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- Node.js 20.9 or newer
+- pnpm 12.23.0
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Enable pnpm through Corepack if needed, then install dependencies:
 
-## Learn More
+```bash
+corepack enable
+pnpm install
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Environment Variables
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Copy `.env.example` to `.env.local` for local configuration. The example file contains placeholders and public endpoints only; do not put secrets in `NEXT_PUBLIC_*` variables.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Variable | Purpose | Default / current status |
+|---|---|---|
+| `NEXT_PUBLIC_POSTS_API_URL` | DummyJSON base URL used by the post data layer | Defaults to `https://dummyjson.com` |
+| `CRYPTO_API_URL` | Planned CoinPaprika base URL | Present in the example; not currently consumed by application code |
 
-## Deploy on Vercel
+`.env.local` and other environment files remain ignored by Git. `.env.example` is allowed to be tracked.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Development
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+pnpm dev
+```
+
+Open [http://localhost:3000](http://localhost:3000).
+
+## Type Checking and Linting
+
+```bash
+pnpm exec tsc --noEmit
+pnpm exec eslint src
+```
+
+## Production Build and Start
+
+```bash
+pnpm run build
+pnpm start
+```
+
+The production build should report `/` with the `○ (Static)` marker.
+
+## API Endpoints
+
+The homepage currently requests data from DummyJSON:
+
+- `GET /posts/tag-list` — topic tags
+- `GET /posts?limit=6&sortBy=views&order=desc` — six featured posts
+
+The current data layer uses `cache: "force-cache"`. CoinPaprika is the intended provider for the future market feature; no market API request is implemented yet.
+
+## Rendering Strategies
+
+- **Homepage (`/`): SSG — implemented.** It is a Server Component, fetches tags and featured posts in parallel, and is statically rendered.
+- **Post detail (`/post/[id]`): ISR — planned for the next phase.** The current route is a placeholder; detail fetching and revalidation are not implemented.
+- **Market (`/market`): SSR — not fully implemented.** The current route is a placeholder without live market data.
+- **Search (`/search`): CSR — not fully implemented.** The current route is a placeholder; interactive search is not connected.
+
+## Development Progress
+
+- Phases 1–4: project foundation, shared components, and reading list foundation completed.
+- Phase 5: homepage SSG completed, including the hero, topic bar, featured posts, and bookmark integration.
+- Post-audit remediation: LocalStorage migration and validation, Clear All Bookmarks, shared footer, project metadata, environment example tracking, and this README have been addressed.
+- Phase 6 (post detail ISR) is the next planned phase. Phases 7–9 are not represented as completed features.
