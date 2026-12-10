@@ -1,0 +1,12 @@
+﻿"use client";
+
+import MarketErrorState from "@/app/market/MarketErrorState";
+
+interface MarketErrorProps {
+  error: Error & { digest?: string };
+  retry: () => void;
+}
+
+export default function MarketError({ retry }: MarketErrorProps) {
+  return <MarketErrorState onRetry={retry} />;
+}

@@ -12,7 +12,7 @@ TechPulse is a technology news and cryptocurrency market tracking platform built
 - Tailwind CSS 4.3.3
 - pnpm 12.23.0 (the repository includes `pnpm-lock.yaml`)
 - DummyJSON Posts API for article and tag data
-- CoinPaprika is the planned market data provider; the market integration is not implemented yet
+- CoinPaprika API for cryptocurrency market data
 
 ## Project Structure
 
@@ -49,7 +49,7 @@ Copy `.env.example` to `.env.local` for local configuration. The example file co
 | Variable | Purpose | Default / current status |
 |---|---|---|
 | `NEXT_PUBLIC_POSTS_API_URL` | DummyJSON base URL used by the post data layer | Defaults to `https://dummyjson.com` |
-| `CRYPTO_API_URL` | Planned CoinPaprika base URL | Present in the example; not currently consumed by application code |
+| `CRYPTO_API_URL` | Server-side CoinPaprika base URL | Defaults to `https://api.coinpaprika.com/v1` |
 
 `.env.local` and other environment files remain ignored by Git. `.env.example` is allowed to be tracked.
 
@@ -85,13 +85,13 @@ The homepage currently requests data from DummyJSON:
 - `GET /posts?limit=6&sortBy=views&order=desc` — six featured posts
 - `GET /posts/{id}` — article details, cached with 30-second revalidation
 
-The current data layer uses `cache: "force-cache"`. CoinPaprika is the intended provider for the future market feature; no market API request is implemented yet.
+The post data layer uses `cache: "force-cache"` for the homepage and 30-second revalidation for detail pages. The market route requests `GET https://api.coinpaprika.com/v1/tickers` on each server request with `cache: "no-store"`, sorts by rank, and displays up to 10 assets.
 
 ## Rendering Strategies
 
 - **Homepage (`/`): SSG — implemented.** It is a Server Component, fetches tags and featured posts in parallel, and is statically rendered.
 - **Post detail (`/post/[id]`): ISR — implemented.** IDs 1–5 are prerendered at build time; other valid IDs are generated on demand and cached. The detail fetch revalidates after 30 seconds, and missing articles render the route's Not Found page.
-- **Market (`/market`): SSR — not fully implemented.** The current route is a placeholder without live market data.
+- **Market (`/market`): SSR — implemented.** It fetches CoinPaprika tickers on each request without the Next.js Data Cache, then renders the top 10 ranked assets and server render time. Empty data and API failures have separate states.
 - **Search (`/search`): CSR — not fully implemented.** The current route is a placeholder; interactive search is not connected.
 
 ## Development Progress
@@ -100,4 +100,5 @@ The current data layer uses `cache: "force-cache"`. CoinPaprika is the intended 
 - Phase 5: homepage SSG completed, including the hero, topic bar, featured posts, and bookmark integration.
 - Post-audit remediation: LocalStorage migration and validation, Clear All Bookmarks, shared footer, project metadata, environment example tracking, and this README have been addressed.
 - Phase 6: Post Detail ISR implemented with build-time prerendering for IDs 1–5, on-demand static generation for other valid IDs, 30-second revalidation, and Not Found handling.
-- Phases 7–9 are not represented as completed features.
+- Phase 7: Crypto Market SSR implemented with CoinPaprika, no-store fetching, Top 10 ranking, formatters, and error handling.
+- Phases 8–9 are not represented as completed features.
