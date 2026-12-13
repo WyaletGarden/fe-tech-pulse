@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Search — TechPulse</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-secondary-fixed-variant": "#31447b",
+            "inverse-on-surface": "#f3f0f4",
+            "surface-container-low": "#f6f2f7",
+            "secondary-fixed-dim": "#b4c5ff",
+            "surface-container-lowest": "#ffffff",
+            "error": "#ba1a1a",
+            "surface-dim": "#dcd9dd",
+            "primary": "#004ac6",
+            "outline": "#737686",
+            "on-tertiary-container": "#ffede6",
+            "surface-variant": "#e4e1e6",
+            "on-primary-fixed": "#00174b",
+            "on-secondary-container": "#394c84",
+            "tertiary-fixed": "#ffdbcd",
+            "on-primary": "#ffffff",
+            "surface-tint": "#0053db",
+            "outline-variant": "#c3c6d7",
+            "primary-fixed-dim": "#b4c5ff",
+            "tertiary": "#943700",
+            "inverse-surface": "#303033",
+            "surface-container-high": "#eae7eb",
+            "secondary": "#495c95",
+            "surface-container-highest": "#e4e1e6",
+            "inverse-primary": "#b4c5ff",
+            "on-surface-variant": "#434655",
+            "on-tertiary-fixed-variant": "#7d2d00",
+            "tertiary-container": "#bc4800",
+            "primary-fixed": "#dbe1ff",
+            "on-error-container": "#93000a",
+            "surface-container": "#f0edf1",
+            "background": "#fbf8fc",
+            "surface": "#fbf8fc",
+            "secondary-fixed": "#dbe1ff",
+            "surface-bright": "#fbf8fc",
+            "on-primary-container": "#eeefff",
+            "on-error": "#ffffff",
+            "on-primary-fixed-variant": "#003ea8",
+            "on-background": "#1b1b1e",
+            "on-surface": "#1b1b1e",
+            "tertiary-fixed-dim": "#ffb596",
+            "on-secondary": "#ffffff",
+            "on-secondary-fixed": "#00174b",
+            "primary-container": "#2563eb",
+            "on-tertiary-fixed": "#360f00",
+            "secondary-container": "#acbfff",
+            "error-container": "#ffdad6",
+            "on-tertiary": "#ffffff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "gutter": "1.5rem",
+            "space-xs": "0.25rem",
+            "space-md": "1rem",
+            "space-sm": "0.5rem",
+            "space-lg": "1.5rem",
+            "space-xl": "2rem",
+            "margin": "1.5rem"
+          },
+          "fontFamily": {
+            "headline-lg-mobile": [
+              "Inter"
+            ],
+            "label-md": [
+              "Inter"
+            ],
+            "headline-md": [
+              "Inter"
+            ],
+            "body-sm": [
+              "Inter"
+            ],
+            "title-md": [
+              "Inter"
+            ],
+            "body-md": [
+              "Inter"
+            ],
+            "headline-sm": [
+              "Inter"
+            ],
+            "headline-lg": [
+              "Inter"
+            ],
+            "body-lg": [
+              "Inter"
+            ],
+            "label-sm": [
+              "Inter"
+            ]
+          },
+          "fontSize": {
+            "headline-lg-mobile": [
+              "28px",
+              {
+                "lineHeight": "36px",
+                "letterSpacing": "-0.02em",
+                "fontWeight": "700"
+              }
+            ],
+            "label-md": [
+              "14px",
+              {
+                "lineHeight": "20px",
+                "fontWeight": "500"
+              }
+            ],
+            "headline-md": [
+              "24px",
+              {
+                "lineHeight": "32px",
+                "letterSpacing": "-0.02em",
+                "fontWeight": "700"
+              }
+            ],
+            "body-sm": [
+              "14px",
+              {
+                "lineHeight": "22px",
+                "fontWeight": "400"
+              }
+            ],
+            "title-md": [
+              "16px",
+              {
+                "lineHeight": "24px",
+                "fontWeight": "600"
+              }
+            ],
+            "body-md": [
+              "16px",
+              {
+                "lineHeight": "26px",
+                "fontWeight": "400"
+              }
+            ],
+            "headline-sm": [
+              "18px",
+              {
+                "lineHeight": "26px",
+                "letterSpacing": "-0.01em",
+                "fontWeight": "600"
+              }
+            ],
+            "headline-lg": [
+              "36px",
+              {
+                "lineHeight": "44px",
+                "letterSpacing": "-0.025em",
+                "fontWeight": "700"
+              }
+            ],
+            "body-lg": [
+              "18px",
+              {
+                "lineHeight": "30px",
+                "fontWeight": "400"
+              }
+            ],
+            "label-sm": [
+              "12px",
+              {
+                "lineHeight": "16px",
+                "letterSpacing": "0.02em",
+                "fontWeight": "500"
+              }
+            ]
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="min-h-screen flex flex-col bg-background text-on-background font-body-md antialiased">
+<!-- TopNavBar -->
+<header class="w-full bg-surface-container-lowest dark:bg-inverse-surface border-b border-outline-variant dark:border-outline">
+<nav aria-label="Primary Navigation" class="flex justify-between items-center w-full max-w-7xl mx-auto px-margin h-16">
+<div class="flex items-center gap-8">
+<a class="text-headline-md font-headline-md text-on-surface dark:text-inverse-on-surface tracking-tight focus:outline-none focus:ring-2 focus:ring-primary-container focus:ring-offset-2 rounded-lg" href="/">TechPulse</a>
+<div class="hidden md:flex items-center gap-6">
+<a class="text-label-md font-label-md text-on-surface-variant dark:text-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface hover:bg-surface-container-low dark:hover:bg-surface-variant px-2 py-1 rounded-lg transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary-container focus:ring-offset-2" href="/">Home</a>
+<a class="text-label-md font-label-md text-on-surface-variant dark:text-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface hover:bg-surface-container-low dark:hover:bg-surface-variant px-2 py-1 rounded-lg transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary-container focus:ring-offset-2" href="/market">Market</a>
+<a aria-current="page" class="text-label-md font-label-md text-primary dark:text-inverse-primary font-semibold border-b-2 border-primary dark:border-inverse-primary pb-1 transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary-container focus:ring-offset-2" href="/search">Search</a>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button aria-label="Bookmarks" class="p-2 rounded-lg text-on-surface-variant dark:text-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface hover:bg-surface-container-low dark:hover:bg-surface-variant transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary-container focus:ring-offset-2" type="button">
+<span class="material-symbols-outlined text-[20px] leading-none block" data-icon="bookmark">bookmark</span>
+</button>
+</div>
+</nav>
+</header>
+<!-- Main Content -->
+<main class="flex-1 w-full max-w-[1200px] mx-auto px-margin py-space-xl">
+<!-- Search Header & Input -->
+<section aria-labelledby="search-page-title" class="mb-space-xl">
+<h1 class="text-headline-lg font-headline-lg text-on-surface mb-space-md" id="search-page-title">Search</h1>
+<form class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3" id="search-form" role="search">
+<div class="relative flex-1">
+<label class="sr-only" for="search-input">Search articles</label>
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" data-icon="search">search</span>
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg pl-11 pr-4 py-2.5 text-body-md font-body-md text-on-surface placeholder:text-outline focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary-container focus:ring-offset-1 transition-colors duration-150" id="search-input" placeholder="Search technology news, market analysis, or tickers..." type="search" value="semiconductor"/>
+</div>
+<button class="bg-surface-container-lowest border border-outline-variant text-on-surface hover:bg-surface-container-low px-4 py-2.5 rounded-lg text-label-md font-label-md transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary-container focus:ring-offset-2 whitespace-nowrap" id="clear-search-btn" type="button">
+          Clear Search
+        </button>
+</form>
+<div class="mt-space-md flex items-center justify-between" id="results-meta">
+<p class="text-body-sm font-body-sm text-on-surface-variant">
+          Showing <span class="font-semibold text-on-surface">6</span> results for <span class="font-semibold text-on-surface" id="active-keyword">"semiconductor"</span>
+</p>
+</div>
+</section>
+<!-- Success State: 3-Column Responsive Grid of PostCards -->
+<section aria-label="Search results" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter" id="search-results-grid">
+<!-- PostCard 1 -->
+<article class="bg-surface-container-lowest border border-outline-variant rounded-xl p-space-lg flex flex-col justify-between hover:border-outline transition-colors duration-150">
+<div>
+<div class="flex flex-wrap items-center gap-2 mb-3">
+<span class="bg-surface-container-high text-on-surface-variant text-label-sm font-label-sm px-2 py-0.5 rounded-lg">Semiconductors</span>
+<span class="bg-surface-container-high text-on-surface-variant text-label-sm font-label-sm px-2 py-0.5 rounded-lg">Hardware</span>
+</div>
+<h2 class="text-headline-sm font-headline-sm text-on-surface mb-2">
+<a class="hover:text-primary transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary-container rounded" href="/article/tsmc-2nm-yield-milestones">
+              TSMC Accelerates 2nm Gate-All-Around Production Ahead of 2026 Mobile Cycle
+            </a>
+</h2>
+<p class="text-body-sm font-body-sm text-on-surface-variant line-clamp-2 mb-5">
+            Foundry engineers report higher-than-projected wafer yields on nanosheet transistors, signaling earlier availability for flagship silicon and AI accelerators.
+          </p>
+</div>
+<div class="pt-4 border-t border-outline-variant flex items-center justify-between">
+<div class="flex items-center gap-4 text-label-sm font-label-sm text-on-surface-variant tabular-nums">
+<span class="inline-flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]" data-icon="visibility">visibility</span>
+              14.2k
+            </span>
+<span class="inline-flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]" data-icon="favorite">favorite</span>
+              418
+            </span>
+</div>
+<div class="flex items-center gap-3">
+<button aria-label="Bookmark article" class="bookmark-btn p-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary-container" type="button">
+<span class="material-symbols-outlined text-[18px] block" data-icon="bookmark">bookmark</span>
+</button>
+<a class="text-label-md font-label-md text-primary hover:underline focus:outline-none focus:ring-2 focus:ring-primary-container rounded" href="/article/tsmc-2nm-yield-milestones">
+              Read more
+            </a>
+</div>
+</div>
+</article>
+<!-- PostCard 2 -->
+<article class="bg-surface-container-lowest border border-outline-variant rounded-xl p-space-lg flex flex-col justify-between hover:border-outline transition-colors duration-150">
+<div>
+<div class="flex flex-wrap items-center gap-2 mb-3">
+<span class="bg-surface-container-high text-on-surface-variant text-label-sm font-label-sm px-2 py-0.5 rounded-lg">Semiconductors</span>
+<span class="bg-surface-container-high text-on-surface-variant text-label-sm font-label-sm px-2 py-0.5 rounded-lg">Supply Chain</span>
+</div>
+<h2 class="text-headline-sm font-headline-sm text-on-surface mb-2">
+<a class="hover:text-primary transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary-container rounded" href="/article/euv-lithography-packaging-bottleneck">
+              Why Advanced Packaging Has Replaced Lithography as the Primary Chip Bottleneck
+            </a>
+</h2>
+<p class="text-body-sm font-body-sm text-on-surface-variant line-clamp-2 mb-5">
+            CoWoS and hybrid bonding capacity remain constrained as hyperscalers compete for high-bandwidth memory integration across custom AI silicon.
+          </p>
+</div>
+<div class="pt-4 border-t border-outline-variant flex items-center justify-between">
+<div class="flex items-center gap-4 text-label-sm font-label-sm text-on-surface-variant tabular-nums">
+<span class="inline-flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]" data-icon="visibility">visibility</span>
+              9.8k
+            </span>
+<span class="inline-flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]" data-icon="favorite">favorite</span>
+              295
+            </span>
+</div>
+<div class="flex items-center gap-3">
+<button aria-label="Bookmark article" class="bookmark-btn p-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary-container" type="button">
+<span class="material-symbols-outlined text-[18px] block" data-icon="bookmark">bookmark</span>
+</button>
+<a class="text-label-md font-label-md text-primary hover:underline focus:outline-none focus:ring-2 focus:ring-primary-container rounded" href="/article/euv-lithography-packaging-bottleneck">
+              Read more
+            </a>
+</div>
+</div>
+</article>
+<!-- PostCard 3 -->
+<article class="bg-surface-container-lowest border border-outline-variant rounded-xl p-space-lg flex flex-col justify-between hover:border-outline transition-colors duration-150">
+<div>
+<div class="flex flex-wrap items-center gap-2 mb-3">
+<span class="bg-surface-container-high text-on-surface-variant text-label-sm font-label-sm px-2 py-0.5 rounded-lg">AI</span>
+<span class="bg-surface-container-high text-on-surface-variant text-label-sm font-label-sm px-2 py-0.5 rounded-lg">Semiconductors</span>
+</div>
+<h2 class="text-headline-sm font-headline-sm text-on-surface mb-2">
+<a class="hover:text-primary transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary-container rounded" href="/article/custom-inference-asic-economics">
+              The Economics of Custom Inference ASICs Versus General-Purpose GPUs
+            </a>
+</h2>
+<p class="text-body-sm font-body-sm text-on-surface-variant line-clamp-2 mb-5">
+            Cloud providers are increasingly deploying bespoke silicon for predictable transformer workloads, reshaping capital expenditure across data centers.
+          </p>
+</div>
+<div class="pt-4 border-t border-outline-variant flex items-center justify-between">
+<div class="flex items-center gap-4 text-label-sm font-label-sm text-on-surface-variant tabular-nums">
+<span class="inline-flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]" data-icon="visibility">visibility</span>
+              11.4k
+            </span>
+<span class="inline-flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]" data-icon="favorite">favorite</span>
+              362
+            </span>
+</div>
+<div class="flex items-center gap-3">
+<button aria-label="Bookmark article" class="bookmark-btn p-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary-container" type="button">
+<span class="material-symbols-outlined text-[18px] block" data-icon="bookmark">bookmark</span>
+</button>
+<a class="text-label-md font-label-md text-primary hover:underline focus:outline-none focus:ring-2 focus:ring-primary-container rounded" href="/article/custom-inference-asic-economics">
+              Read more
+            </a>
+</div>
+</div>
+</article>
+<!-- PostCard 4 -->
+<article class="bg-surface-container-lowest border border-outline-variant rounded-xl p-space-lg flex flex-col justify-between hover:border-outline transition-colors duration-150">
+<div>
+<div class="flex flex-wrap items-center gap-2 mb-3">
+<span class="bg-surface-container-high text-on-surface-variant text-label-sm font-label-sm px-2 py-0.5 rounded-lg">Policy</span>
+<span class="bg-surface-container-high text-on-surface-variant text-label-sm font-label-sm px-2 py-0.5 rounded-lg">Semiconductors</span>
+</div>
+<h2 class="text-headline-sm font-headline-sm text-on-surface mb-2">
+<a class="hover:text-primary transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary-container rounded" href="/article/european-chips-act-fab-timelines">
+              European Fab Expansion Faces Grid and Permitting Delays Despite Subsidies
+            </a>
+</h2>
+<p class="text-body-sm font-body-sm text-on-surface-variant line-clamp-2 mb-5">
+            Regional semiconductor manufacturing initiatives encounter infrastructure hurdles as construction costs and power allocation timelines stretch into 2027.
+          </p>
+</div>
+<div class="pt-4 border-t border-outline-variant flex items-center justify-between">
+<div class="flex items-center gap-4 text-label-sm font-label-sm text-on-surface-variant tabular-nums">
+<span class="inline-flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]" data-icon="visibility">visibility</span>
+              6.1k
+            </span>
+<span class="inline-flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]" data-icon="favorite">favorite</span>
+              184
+            </span>
+</div>
+<div class="flex items-center gap-3">
+<button aria-label="Bookmark article" class="bookmark-btn p-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary-container" type="button">
+<span class="material-symbols-outlined text-[18px] block" data-icon="bookmark">bookmark</span>
+</button>
+<a class="text-label-md font-label-md text-primary hover:underline focus:outline-none focus:ring-2 focus:ring-primary-container rounded" href="/article/european-chips-act-fab-timelines">
+              Read more
+            </a>
+</div>
+</div>
+</article>
+<!-- PostCard 5 -->
+<article class="bg-surface-container-lowest border border-outline-variant rounded-xl p-space-lg flex flex-col justify-between hover:border-outline transition-colors duration-150">
+<div>
+<div class="flex flex-wrap items-center gap-2 mb-3">
+<span class="bg-surface-container-high text-on-surface-variant text-label-sm font-label-sm px-2 py-0.5 rounded-lg">Memory</span>
+<span class="bg-surface-container-high text-on-surface-variant text-label-sm font-label-sm px-2 py-0.5 rounded-lg">Semiconductors</span>
+</div>
+<h2 class="text-headline-sm font-headline-sm text-on-surface mb-2">
+<a class="hover:text-primary transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary-container rounded" href="/article/hbm4-standardization-thermal-limits">
+              HBM4 Standardization Pushes Memory Stacks Toward 2048-Bit Interfaces
+            </a>
+</h2>
+<p class="text-body-sm font-body-sm text-on-surface-variant line-clamp-2 mb-5">
+            Next-generation high-bandwidth memory specifications aim to double bandwidth per stack while managing thermal dissipation in dense server blades.
+          </p>
+</div>
+<div class="pt-4 border-t border-outline-variant flex items-center justify-between">
+<div class="flex items-center gap-4 text-label-sm font-label-sm text-on-surface-variant tabular-nums">
+<span class="inline-flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]" data-icon="visibility">visibility</span>
+              8.3k
+            </span>
+<span class="inline-flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]" data-icon="favorite">favorite</span>
+              241
+            </span>
+</div>
+<div class="flex items-center gap-3">
+<button aria-label="Bookmark article" class="bookmark-btn p-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary-container" type="button">
+<span class="material-symbols-outlined text-[18px] block" data-icon="bookmark">bookmark</span>
+</button>
+<a class="text-label-md font-label-md text-primary hover:underline focus:outline-none focus:ring-2 focus:ring-primary-container rounded" href="/article/hbm4-standardization-thermal-limits">
+              Read more
+            </a>
+</div>
+</div>
+</article>
+<!-- PostCard 6 -->
+<article class="bg-surface-container-lowest border border-outline-variant rounded-xl p-space-lg flex flex-col justify-between hover:border-outline transition-colors duration-150">
+<div>
+<div class="flex flex-wrap items-center gap-2 mb-3">
+<span class="bg-surface-container-high text-on-surface-variant text-label-sm font-label-sm px-2 py-0.5 rounded-lg">Markets</span>
+<span class="bg-surface-container-high text-on-surface-variant text-label-sm font-label-sm px-2 py-0.5 rounded-lg">Semiconductors</span>
+</div>
+<h2 class="text-headline-sm font-headline-sm text-on-surface mb-2">
+<a class="hover:text-primary transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary-container rounded" href="/article/silicon-photonics-interconnects-q3">
+              Silicon Photonics Gains Traction as Copper Interconnects Hit Physical Limits
+            </a>
+</h2>
+<p class="text-body-sm font-body-sm text-on-surface-variant line-clamp-2 mb-5">
+            Optical engines co-packaged with switch silicon are emerging as the preferred path for reducing latency across multi-rack AI clusters.
+          </p>
+</div>
+<div class="pt-4 border-t border-outline-variant flex items-center justify-between">
+<div class="flex items-center gap-4 text-label-sm font-label-sm text-on-surface-variant tabular-nums">
+<span class="inline-flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]" data-icon="visibility">visibility</span>
+              7.5k
+            </span>
+<span class="inline-flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]" data-icon="favorite">favorite</span>
+              209
+            </span>
+</div>
+<div class="flex items-center gap-3">
+<button aria-label="Bookmark article" class="bookmark-btn p-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary-container" type="button">
+<span class="material-symbols-outlined text-[18px] block" data-icon="bookmark">bookmark</span>
+</button>
+<a class="text-label-md font-label-md text-primary hover:underline focus:outline-none focus:ring-2 focus:ring-primary-container rounded" href="/article/silicon-photonics-interconnects-q3">
+              Read more
+            </a>
+</div>
+</div>
+</article>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full bg-surface-container-lowest dark:bg-inverse-surface border-t border-outline-variant dark:border-outline mt-auto">
+<div class="flex flex-col md:flex-row justify-between items-center w-full max-w-7xl mx-auto px-margin py-space-lg gap-4">
+<p class="text-body-sm font-body-sm text-on-surface-variant dark:text-surface-variant">
+        © 2025 TechPulse. All rights reserved.
+      </p>
+<nav aria-label="Footer Navigation" class="flex items-center gap-6">
+<a class="text-label-md font-label-md text-on-surface-variant dark:text-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary-container focus:ring-offset-2 rounded" href="/">Home</a>
+<a class="text-label-md font-label-md text-on-surface-variant dark:text-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary-container focus:ring-offset-2 rounded" href="/market">Market</a>
+<a aria-current="page" class="text-label-md font-label-md text-primary dark:text-inverse-primary font-semibold transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary-container focus:ring-offset-2 rounded" href="/search">Search</a>
+</nav>
+</div>
+</footer>
+<script>
+    const searchInput = document.getElementById('search-input');
+    const clearBtn = document.getElementById('clear-search-btn');
+    const activeKeyword = document.getElementById('active-keyword');
+    const resultsGrid = document.getElementById('search-results-grid');
+    const resultsMeta = document.getElementById('results-meta');
+
+    clearBtn.addEventListener('click', () => {
+      searchInput.value = '';
+      searchInput.focus();
+      resultsGrid.classList.add('hidden');
+      resultsMeta.classList.add('hidden');
+    });
+
+    searchInput.addEventListener('input', (e) => {
+      const val = e.target.value.trim();
+      if (val.length > 0) {
+        activeKeyword.textContent = `"${val}"`;
+        resultsGrid.classList.remove('hidden');
+        resultsMeta.classList.remove('hidden');
+      } else {
+        resultsGrid.classList.add('hidden');
+        resultsMeta.classList.add('hidden');
+      }
+    });
+
+    document.querySelectorAll('.bookmark-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const icon = btn.querySelector('.material-symbols-outlined');
+        const isFilled = icon.style.fontVariationSettings === "'FILL' 1";
+        icon.style.fontVariationSettings = isFilled ? "'FILL' 0" : "'FILL' 1";
+        btn.classList.toggle('text-primary', !isFilled);
+        btn.classList.toggle('text-on-surface-variant', isFilled);
+      });
+    });
+  </script>
+</body></html>

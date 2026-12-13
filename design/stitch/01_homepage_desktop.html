@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>TechPulse — Editorial Technology &amp; Crypto Market Intelligence</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-secondary-fixed-variant": "#31447b",
+            "inverse-on-surface": "#f3f0f4",
+            "surface-container-low": "#f6f2f7",
+            "secondary-fixed-dim": "#b4c5ff",
+            "surface-container-lowest": "#ffffff",
+            "error": "#ba1a1a",
+            "surface-dim": "#dcd9dd",
+            "primary": "#004ac6",
+            "outline": "#737686",
+            "on-tertiary-container": "#ffede6",
+            "surface-variant": "#e4e1e6",
+            "on-primary-fixed": "#00174b",
+            "on-secondary-container": "#394c84",
+            "tertiary-fixed": "#ffdbcd",
+            "on-primary": "#ffffff",
+            "surface-tint": "#0053db",
+            "outline-variant": "#c3c6d7",
+            "primary-fixed-dim": "#b4c5ff",
+            "tertiary": "#943700",
+            "inverse-surface": "#303033",
+            "surface-container-high": "#eae7eb",
+            "secondary": "#495c95",
+            "surface-container-highest": "#e4e1e6",
+            "inverse-primary": "#b4c5ff",
+            "on-surface-variant": "#434655",
+            "on-tertiary-fixed-variant": "#7d2d00",
+            "tertiary-container": "#bc4800",
+            "primary-fixed": "#dbe1ff",
+            "on-error-container": "#93000a",
+            "surface-container": "#f0edf1",
+            "background": "#fbf8fc",
+            "surface": "#fbf8fc",
+            "secondary-fixed": "#dbe1ff",
+            "surface-bright": "#fbf8fc",
+            "on-primary-container": "#eeefff",
+            "on-error": "#ffffff",
+            "on-primary-fixed-variant": "#003ea8",
+            "on-background": "#1b1b1e",
+            "on-surface": "#1b1b1e",
+            "tertiary-fixed-dim": "#ffb596",
+            "on-secondary": "#ffffff",
+            "on-secondary-fixed": "#00174b",
+            "primary-container": "#2563eb",
+            "on-tertiary-fixed": "#360f00",
+            "secondary-container": "#acbfff",
+            "error-container": "#ffdad6",
+            "on-tertiary": "#ffffff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "gutter": "1.5rem",
+            "space-xs": "0.25rem",
+            "space-md": "1rem",
+            "space-sm": "0.5rem",
+            "space-lg": "1.5rem",
+            "space-xl": "2rem",
+            "margin": "1.5rem"
+          },
+          "fontFamily": {
+            "headline-lg-mobile": ["Inter"],
+            "label-md": ["Inter"],
+            "headline-md": ["Inter"],
+            "body-sm": ["Inter"],
+            "title-md": ["Inter"],
+            "body-md": ["Inter"],
+            "headline-sm": ["Inter"],
+            "headline-lg": ["Inter"],
+            "body-lg": ["Inter"],
+            "label-sm": ["Inter"]
+          },
+          "fontSize": {
+            "headline-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "label-md": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-sm": ["14px", { "lineHeight": "22px", "fontWeight": "400" }],
+            "title-md": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "body-md": ["16px", { "lineHeight": "26px", "fontWeight": "400" }],
+            "headline-sm": ["18px", { "lineHeight": "26px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.025em", "fontWeight": "700" }],
+            "body-lg": ["18px", { "lineHeight": "30px", "fontWeight": "400" }],
+            "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex flex-col antialiased">
+<header class="sticky top-0 z-30 w-full bg-surface-container-lowest dark:bg-inverse-surface border-b border-outline-variant dark:border-outline">
+<div class="flex justify-between items-center w-full max-w-7xl mx-auto px-margin h-16">
+<div class="flex items-center gap-space-xl">
+<a class="text-headline-md font-headline-md text-on-surface dark:text-inverse-on-surface tracking-tight focus:outline-none focus:ring-2 focus:ring-primary-container focus:ring-offset-2 rounded-lg" href="/">
+          TechPulse
+        </a>
+<nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-space-lg">
+<a aria-current="page" class="text-label-md font-label-md text-primary dark:text-inverse-primary font-semibold border-b-2 border-primary dark:border-inverse-primary pb-1 transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary-container focus:ring-offset-2" href="/">
+            Home
+          </a>
+<a class="text-label-md font-label-md text-on-surface-variant dark:text-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface hover:bg-surface-container-low dark:hover:bg-surface-variant px-2 py-1 rounded-lg transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary-container focus:ring-offset-2" href="/market">
+            Market
+          </a>
+<a class="text-label-md font-label-md text-on-surface-variant dark:text-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface hover:bg-surface-container-low dark:hover:bg-surface-variant px-2 py-1 rounded-lg transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary-container focus:ring-offset-2" href="/search">
+            Search
+          </a>
+</nav>
+</div>
+<div class="flex items-center gap-space-sm">
+<button aria-label="Saved articles (3)" class="relative inline-flex items-center justify-center p-2 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary-container focus:ring-offset-2" type="button">
+<span class="material-symbols-outlined text-[22px]">bookmark</span>
+<span class="absolute -top-0.5 -right-0.5 inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full bg-primary-container text-on-primary text-label-sm font-label-sm tabular-nums" id="nav-bookmark-count">
+            3
+          </span>
+</button>
+</div>
+</div>
+</header>
+<main class="flex-1 w-full max-w-7xl mx-auto px-margin py-space-xl">
+<section aria-labelledby="hero-heading" class="pb-space-lg border-b border-outline-variant">
+<h1 class="text-headline-lg font-headline-lg text-on-surface mb-space-sm" id="hero-heading">
+        TechPulse
+      </h1>
+<p class="text-body-lg font-body-lg text-on-surface-variant max-w-2xl">
+        Independent reporting on foundational software, semiconductor supply chains, and digital asset markets.
+      </p>
+</section>
+<section aria-label="Topics" class="py-space-lg">
+<div class="flex items-center gap-space-sm overflow-x-auto no-scrollbar pb-1">
+<span class="inline-flex items-center px-3 py-1 rounded-full bg-surface-container text-on-surface-variant text-label-sm font-label-sm whitespace-nowrap border border-outline-variant">
+          AI
+        </span>
+<span class="inline-flex items-center px-3 py-1 rounded-full bg-surface-container text-on-surface-variant text-label-sm font-label-sm whitespace-nowrap border border-outline-variant">
+          Semiconductors
+        </span>
+<span class="inline-flex items-center px-3 py-1 rounded-full bg-surface-container text-on-surface-variant text-label-sm font-label-sm whitespace-nowrap border border-outline-variant">
+          Open Source
+        </span>
+<span class="inline-flex items-center px-3 py-1 rounded-full bg-surface-container text-on-surface-variant text-label-sm font-label-sm whitespace-nowrap border border-outline-variant">
+          Cloud
+        </span>
+<span class="inline-flex items-center px-3 py-1 rounded-full bg-surface-container text-on-surface-variant text-label-sm font-label-sm whitespace-nowrap border border-outline-variant">
+          Security
+        </span>
+<span class="inline-flex items-center px-3 py-1 rounded-full bg-surface-container text-on-surface-variant text-label-sm font-label-sm whitespace-nowrap border border-outline-variant">
+          Crypto
+        </span>
+<span class="inline-flex items-center px-3 py-1 rounded-full bg-surface-container text-on-surface-variant text-label-sm font-label-sm whitespace-nowrap border border-outline-variant">
+          Web3
+        </span>
+<span class="inline-flex items-center px-3 py-1 rounded-full bg-surface-container text-on-surface-variant text-label-sm font-label-sm whitespace-nowrap border border-outline-variant">
+          Systems
+        </span>
+</div>
+</section>
+<section aria-labelledby="featured-heading" class="pt-space-sm pb-space-xl">
+<div class="flex items-center justify-between mb-space-lg">
+<h2 class="text-headline-sm font-headline-sm text-on-surface" id="featured-heading">
+          Featured Articles
+        </h2>
+<span class="text-label-sm font-label-sm text-on-surface-variant">
+          6 stories
+        </span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter">
+<article class="bg-surface-container-lowest border border-outline-variant rounded-xl p-space-lg flex flex-col justify-between transition-colors duration-150 hover:border-outline">
+<div>
+<div class="flex flex-wrap items-center gap-space-xs mb-space-md">
+<span class="inline-flex items-center px-2 py-0.5 rounded-lg bg-surface-container text-on-surface-variant text-label-sm font-label-sm">
+                Semiconductors
+              </span>
+<span class="inline-flex items-center px-2 py-0.5 rounded-lg bg-surface-container text-on-surface-variant text-label-sm font-label-sm">
+                AI
+              </span>
+</div>
+<h3 class="text-headline-sm font-headline-sm text-on-surface mb-space-sm">
+              High-NA EUV Lithography Enters Pilot Production Across Leading Foundries
+            </h3>
+<p class="text-body-sm font-body-sm text-on-surface-variant line-clamp-2 mb-space-lg">
+              Next-generation 0.55 numerical aperture tools are moving from R&amp;D labs into early wafer runs as chipmakers race to shrink logic density below 2nm.
+            </p>
+</div>
+<div class="pt-space-md border-t border-outline-variant flex items-center justify-between">
+<div class="flex items-center gap-space-md text-label-sm font-label-sm text-on-surface-variant tabular-nums">
+<span class="inline-flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">visibility</span>
+                14.2k
+              </span>
+<span class="inline-flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">favorite</span>
+                342
+              </span>
+</div>
+<div class="flex items-center gap-space-sm">
+<button aria-label="Remove bookmark" aria-pressed="true" class="p-1.5 rounded-lg text-primary hover:bg-surface-container-low transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary-container focus:ring-offset-2" data-bookmark-btn="" type="button">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">bookmark</span>
+</button>
+<a class="text-label-md font-label-md text-primary hover:text-on-primary-fixed-variant transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary-container focus:ring-offset-2 rounded-lg px-1" href="/article/high-na-euv">
+                Read more
+              </a>
+</div>
+</div>
+</article>
+<article class="bg-surface-container-lowest border border-outline-variant rounded-xl p-space-lg flex flex-col justify-between transition-colors duration-150 hover:border-outline">
+<div>
+<div class="flex flex-wrap items-center gap-space-xs mb-space-md">
+<span class="inline-flex items-center px-2 py-0.5 rounded-lg bg-surface-container text-on-surface-variant text-label-sm font-label-sm">
+                Systems
+              </span>
+<span class="inline-flex items-center px-2 py-0.5 rounded-lg bg-surface-container text-on-surface-variant text-label-sm font-label-sm">
+                Open Source
+              </span>
+</div>
+<h3 class="text-headline-sm font-headline-sm text-on-surface mb-space-sm">
+              Rust in the Linux Kernel: Three Years of Driver Stability Metrics
+            </h3>
+<p class="text-body-sm font-body-sm text-on-surface-variant line-clamp-2 mb-space-lg">
+              An empirical review of memory-safety regressions, build-time overhead, and maintainer adoption across subsystems since Rust support landed upstream.
+            </p>
+</div>
+<div class="pt-space-md border-t border-outline-variant flex items-center justify-between">
+<div class="flex items-center gap-space-md text-label-sm font-label-sm text-on-surface-variant tabular-nums">
+<span class="inline-flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">visibility</span>
+                9.8k
+              </span>
+<span class="inline-flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">favorite</span>
+                218
+              </span>
+</div>
+<div class="flex items-center gap-space-sm">
+<button aria-label="Bookmark article" aria-pressed="false" class="p-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary-container focus:ring-offset-2" data-bookmark-btn="" type="button">
+<span class="material-symbols-outlined text-[18px]">bookmark</span>
+</button>
+<a class="text-label-md font-label-md text-primary hover:text-on-primary-fixed-variant transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary-container focus:ring-offset-2 rounded-lg px-1" href="/article/rust-linux-kernel">
+                Read more
+              </a>
+</div>
+</div>
+</article>
+<article class="bg-surface-container-lowest border border-outline-variant rounded-xl p-space-lg flex flex-col justify-between transition-colors duration-150 hover:border-outline">
+<div>
+<div class="flex flex-wrap items-center gap-space-xs mb-space-md">
+<span class="inline-flex items-center px-2 py-0.5 rounded-lg bg-surface-container text-on-surface-variant text-label-sm font-label-sm">
+                Crypto
+              </span>
+<span class="inline-flex items-center px-2 py-0.5 rounded-lg bg-surface-container text-on-surface-variant text-label-sm font-label-sm">
+                Web3
+              </span>
+</div>
+<h3 class="text-headline-sm font-headline-sm text-on-surface mb-space-sm">
+              Ethereum Layer-2 Settlement Costs Drop After Blob Fee Market Calibration
+            </h3>
+<p class="text-body-sm font-body-sm text-on-surface-variant line-clamp-2 mb-space-lg">
+              Rollup operators report a 40% reduction in calldata overhead following the latest parameter adjustments to EIP-4844 blobspace pricing.
+            </p>
+</div>
+<div class="pt-space-md border-t border-outline-variant flex items-center justify-between">
+<div class="flex items-center gap-space-md text-label-sm font-label-sm text-on-surface-variant tabular-nums">
+<span class="inline-flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">visibility</span>
+                11.4k
+              </span>
+<span class="inline-flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">favorite</span>
+                289
+              </span>
+</div>
+<div class="flex items-center gap-space-sm">
+<button aria-label="Remove bookmark" aria-pressed="true" class="p-1.5 rounded-lg text-primary hover:bg-surface-container-low transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary-container focus:ring-offset-2" data-bookmark-btn="" type="button">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">bookmark</span>
+</button>
+<a class="text-label-md font-label-md text-primary hover:text-on-primary-fixed-variant transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary-container focus:ring-offset-2 rounded-lg px-1" href="/article/l2-settlement-costs">
+                Read more
+              </a>
+</div>
+</div>
+</article>
+<article class="bg-surface-container-lowest border border-outline-variant rounded-xl p-space-lg flex flex-col justify-between transition-colors duration-150 hover:border-outline">
+<div>
+<div class="flex flex-wrap items-center gap-space-xs mb-space-md">
+<span class="inline-flex items-center px-2 py-0.5 rounded-lg bg-surface-container text-on-surface-variant text-label-sm font-label-sm">
+                Cloud
+              </span>
+<span class="inline-flex items-center px-2 py-0.5 rounded-lg bg-surface-container text-on-surface-variant text-label-sm font-label-sm">
+                AI
+              </span>
+</div>
+<h3 class="text-headline-sm font-headline-sm text-on-surface mb-space-sm">
+              Hyperscalers Shift Capital Expenditure Toward Custom Inference Silicon
+            </h3>
+<p class="text-body-sm font-body-sm text-on-surface-variant line-clamp-2 mb-space-lg">
+              Quarterly infrastructure filings reveal rising investment in proprietary ASICs designed to lower token-generation latency and power draw.
+            </p>
+</div>
+<div class="pt-space-md border-t border-outline-variant flex items-center justify-between">
+<div class="flex items-center gap-space-md text-label-sm font-label-sm text-on-surface-variant tabular-nums">
+<span class="inline-flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">visibility</span>
+                8.1k
+              </span>
+<span class="inline-flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">favorite</span>
+                164
+              </span>
+</div>
+<div class="flex items-center gap-space-sm">
+<button aria-label="Bookmark article" aria-pressed="false" class="p-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary-container focus:ring-offset-2" data-bookmark-btn="" type="button">
+<span class="material-symbols-outlined text-[18px]">bookmark</span>
+</button>
+<a class="text-label-md font-label-md text-primary hover:text-on-primary-fixed-variant transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary-container focus:ring-offset-2 rounded-lg px-1" href="/article/custom-inference-silicon">
+                Read more
+              </a>
+</div>
+</div>
+</article>
+<article class="bg-surface-container-lowest border border-outline-variant rounded-xl p-space-lg flex flex-col justify-between transition-colors duration-150 hover:border-outline">
+<div>
+<div class="flex flex-wrap items-center gap-space-xs mb-space-md">
+<span class="inline-flex items-center px-2 py-0.5 rounded-lg bg-surface-container text-on-surface-variant text-label-sm font-label-sm">
+                Security
+              </span>
+<span class="inline-flex items-center px-2 py-0.5 rounded-lg bg-surface-container text-on-surface-variant text-label-sm font-label-sm">
+                Systems
+              </span>
+</div>
+<h3 class="text-headline-sm font-headline-sm text-on-surface mb-space-sm">
+              Post-Quantum Key Exchange Adoption Accelerates in TLS 1.3 Endpoints
+            </h3>
+<p class="text-body-sm font-body-sm text-on-surface-variant line-clamp-2 mb-space-lg">
+              Major content delivery networks now negotiate hybrid ML-KEM handshakes by default to mitigate harvest-now, decrypt-later threats.
+            </p>
+</div>
+<div class="pt-space-md border-t border-outline-variant flex items-center justify-between">
+<div class="flex items-center gap-space-md text-label-sm font-label-sm text-on-surface-variant tabular-nums">
+<span class="inline-flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">visibility</span>
+                7.5k
+              </span>
+<span class="inline-flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">favorite</span>
+                195
+              </span>
+</div>
+<div class="flex items-center gap-space-sm">
+<button aria-label="Remove bookmark" aria-pressed="true" class="p-1.5 rounded-lg text-primary hover:bg-surface-container-low transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary-container focus:ring-offset-2" data-bookmark-btn="" type="button">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">bookmark</span>
+</button>
+<a class="text-label-md font-label-md text-primary hover:text-on-primary-fixed-variant transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary-container focus:ring-offset-2 rounded-lg px-1" href="/article/post-quantum-tls">
+                Read more
+              </a>
+</div>
+</div>
+</article>
+<article class="bg-surface-container-lowest border border-outline-variant rounded-xl p-space-lg flex flex-col justify-between transition-colors duration-150 hover:border-outline">
+<div>
+<div class="flex flex-wrap items-center gap-space-xs mb-space-md">
+<span class="inline-flex items-center px-2 py-0.5 rounded-lg bg-surface-container text-on-surface-variant text-label-sm font-label-sm">
+                Open Source
+              </span>
+<span class="inline-flex items-center px-2 py-0.5 rounded-lg bg-surface-container text-on-surface-variant text-label-sm font-label-sm">
+                Cloud
+              </span>
+</div>
+<h3 class="text-headline-sm font-headline-sm text-on-surface mb-space-sm">
+              Zero-Copy Networking Frameworks Redefine High-Throughput Telemetry
+            </h3>
+<p class="text-body-sm font-body-sm text-on-surface-variant line-clamp-2 mb-space-lg">
+              Bypassing kernel socket buffers with io_uring and eBPF enables observability pipelines to process millions of events per second per core.
+            </p>
+</div>
+<div class="pt-space-md border-t border-outline-variant flex items-center justify-between">
+<div class="flex items-center gap-space-md text-label-sm font-label-sm text-on-surface-variant tabular-nums">
+<span class="inline-flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">visibility</span>
+                6.3k
+              </span>
+<span class="inline-flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">favorite</span>
+                147
+              </span>
+</div>
+<div class="flex items-center gap-space-sm">
+<button aria-label="Bookmark article" aria-pressed="false" class="p-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary-container focus:ring-offset-2" data-bookmark-btn="" type="button">
+<span class="material-symbols-outlined text-[18px]">bookmark</span>
+</button>
+<a class="text-label-md font-label-md text-primary hover:text-on-primary-fixed-variant transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary-container focus:ring-offset-2 rounded-lg px-1" href="/article/zero-copy-telemetry">
+                Read more
+              </a>
+</div>
+</div>
+</article>
+</div>
+</section>
+</main>
+<footer class="w-full bg-surface-container-lowest dark:bg-inverse-surface border-t border-outline-variant dark:border-outline">
+<div class="flex flex-col md:flex-row justify-between items-center w-full max-w-7xl mx-auto px-margin py-space-lg gap-space-md">
+<p class="text-body-sm font-body-sm text-on-surface-variant dark:text-surface-variant">
+        © 2025 TechPulse. All rights reserved.
+      </p>
+<nav aria-label="Footer Navigation" class="flex items-center gap-space-lg">
+<a class="text-label-md font-label-md text-primary dark:text-inverse-primary font-semibold transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary-container focus:ring-offset-2 rounded-lg" href="/">
+          Home
+        </a>
+<a class="text-label-md font-label-md text-on-surface-variant dark:text-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface hover:bg-surface-container-low dark:hover:bg-surface-variant px-2 py-1 rounded-lg transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary-container focus:ring-offset-2" href="/market">
+          Market
+        </a>
+<a class="text-label-md font-label-md text-on-surface-variant dark:text-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface hover:bg-surface-container-low dark:hover:bg-surface-variant px-2 py-1 rounded-lg transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary-container focus:ring-offset-2" href="/search">
+          Search
+        </a>
+</nav>
+</div>
+</footer>
+<script>
+    (function () {
+      const badge = document.getElementById('nav-bookmark-count');
+      const buttons = document.querySelectorAll('[data-bookmark-btn]');
+
+      function updateCount() {
+        const activeCount = document.querySelectorAll('[data-bookmark-btn][aria-pressed="true"]').length;
+        if (badge) {
+          badge.textContent = activeCount;
+        }
+      }
+
+      buttons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const isPressed = btn.getAttribute('aria-pressed') === 'true';
+          const icon = btn.querySelector('.material-symbols-outlined');
+          if (isPressed) {
+            btn.setAttribute('aria-pressed', 'false');
+            btn.setAttribute('aria-label', 'Bookmark article');
+            btn.classList.remove('text-primary');
+            btn.classList.add('text-on-surface-variant', 'hover:text-on-surface');
+            if (icon) icon.style.fontVariationSettings = "'FILL' 0";
+          } else {
+            btn.setAttribute('aria-pressed', 'true');
+            btn.setAttribute('aria-label', 'Remove bookmark');
+            btn.classList.add('text-primary');
+            btn.classList.remove('text-on-surface-variant', 'hover:text-on-surface');
+            if (icon) icon.style.fontVariationSettings = "'FILL' 1";
+          }
+          updateCount();
+        });
+      });
+    })();
+  </script>
+</body></html>

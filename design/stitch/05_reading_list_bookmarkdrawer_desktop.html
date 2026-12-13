@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>TechPulse — Reading List</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-secondary-fixed-variant": "#31447b",
+            "inverse-on-surface": "#f3f0f4",
+            "surface-container-low": "#f6f2f7",
+            "secondary-fixed-dim": "#b4c5ff",
+            "surface-container-lowest": "#ffffff",
+            "error": "#ba1a1a",
+            "surface-dim": "#dcd9dd",
+            "primary": "#004ac6",
+            "outline": "#737686",
+            "on-tertiary-container": "#ffede6",
+            "surface-variant": "#e4e1e6",
+            "on-primary-fixed": "#00174b",
+            "on-secondary-container": "#394c84",
+            "tertiary-fixed": "#ffdbcd",
+            "on-primary": "#ffffff",
+            "surface-tint": "#0053db",
+            "outline-variant": "#c3c6d7",
+            "primary-fixed-dim": "#b4c5ff",
+            "tertiary": "#943700",
+            "inverse-surface": "#303033",
+            "surface-container-high": "#eae7eb",
+            "secondary": "#495c95",
+            "surface-container-highest": "#e4e1e6",
+            "inverse-primary": "#b4c5ff",
+            "on-surface-variant": "#434655",
+            "on-tertiary-fixed-variant": "#7d2d00",
+            "tertiary-container": "#bc4800",
+            "primary-fixed": "#dbe1ff",
+            "on-error-container": "#93000a",
+            "surface-container": "#f0edf1",
+            "background": "#fbf8fc",
+            "surface": "#fbf8fc",
+            "secondary-fixed": "#dbe1ff",
+            "surface-bright": "#fbf8fc",
+            "on-primary-container": "#eeefff",
+            "on-error": "#ffffff",
+            "on-primary-fixed-variant": "#003ea8",
+            "on-background": "#1b1b1e",
+            "on-surface": "#1b1b1e",
+            "tertiary-fixed-dim": "#ffb596",
+            "on-secondary": "#ffffff",
+            "on-secondary-fixed": "#00174b",
+            "primary-container": "#2563eb",
+            "on-tertiary-fixed": "#360f00",
+            "secondary-container": "#acbfff",
+            "error-container": "#ffdad6",
+            "on-tertiary": "#ffffff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "gutter": "1.5rem",
+            "space-xs": "0.25rem",
+            "space-md": "1rem",
+            "space-sm": "0.5rem",
+            "space-lg": "1.5rem",
+            "space-xl": "2rem",
+            "margin": "1.5rem"
+          },
+          "fontFamily": {
+            "headline-lg-mobile": ["Inter"],
+            "label-md": ["Inter"],
+            "headline-md": ["Inter"],
+            "body-sm": ["Inter"],
+            "title-md": ["Inter"],
+            "body-md": ["Inter"],
+            "headline-sm": ["Inter"],
+            "headline-lg": ["Inter"],
+            "body-lg": ["Inter"],
+            "label-sm": ["Inter"]
+          },
+          "fontSize": {
+            "headline-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "label-md": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-sm": ["14px", { "lineHeight": "22px", "fontWeight": "400" }],
+            "title-md": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "body-md": ["16px", { "lineHeight": "26px", "fontWeight": "400" }],
+            "headline-sm": ["18px", { "lineHeight": "26px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.025em", "fontWeight": "700" }],
+            "body-lg": ["18px", { "lineHeight": "30px", "fontWeight": "400" }],
+            "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen antialiased overflow-hidden">
+<!-- Background Homepage Shell (Dimmed behind overlay) -->
+<div aria-hidden="true" class="min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="w-full bg-surface-container-lowest border-b border-outline-variant">
+<div class="flex justify-between items-center w-full max-w-7xl mx-auto px-margin h-16">
+<div class="flex items-center gap-10">
+<a class="text-headline-md font-headline-md text-on-surface tracking-tight" href="#">TechPulse</a>
+<nav class="hidden md:flex items-center gap-8">
+<a class="text-label-md font-label-md text-primary font-semibold border-b-2 border-primary pb-1 transition-colors duration-150" href="#">Home</a>
+<a class="text-label-md font-label-md text-on-surface-variant hover:text-on-surface transition-colors duration-150" href="#">Market</a>
+<a class="text-label-md font-label-md text-on-surface-variant hover:text-on-surface transition-colors duration-150" href="#">Search</a>
+</nav>
+</div>
+<div class="flex items-center gap-3">
+<button aria-label="Open Reading List" class="p-2 rounded-lg text-primary bg-primary-fixed/40 transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary-container focus:ring-offset-2" id="open-drawer-btn" type="button">
+<span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 1;">bookmark</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Homepage Content -->
+<main class="flex-1 w-full max-w-[1200px] mx-auto px-margin py-space-xl">
+<div class="grid grid-cols-12 gap-gutter">
+<!-- 8-Column Editorial Stream -->
+<div class="col-span-12 lg:col-span-8 space-y-6">
+<!-- Lead Story Card -->
+<article class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden">
+<div class="grid grid-cols-1 md:grid-cols-12">
+<div class="md:col-span-7 p-6 flex flex-col justify-between">
+<div>
+<div class="flex items-center gap-2 mb-3">
+<span class="px-2 py-0.5 rounded-lg bg-surface-container text-on-surface-variant text-label-sm font-label-sm">AI Infrastructure</span>
+<span class="text-label-sm font-label-sm text-outline">14m ago</span>
+</div>
+<h1 class="text-headline-md font-headline-md text-on-surface mb-3">Hyperscalers Shift Capex Toward Custom Inference Silicon as Training Costs Plateau</h1>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Cloud providers are accelerating deployments of proprietary ASICs to reduce per-token serving costs across enterprise workloads.</p>
+</div>
+<div class="mt-5 pt-4 border-t border-outline-variant flex items-center justify-between">
+<span class="text-label-sm font-label-sm text-on-surface-variant">By Elena Vance</span>
+<span class="text-label-sm font-label-sm text-primary">Read analysis →</span>
+</div>
+</div>
+<div class="md:col-span-5 bg-surface-container">
+<img class="w-full h-full object-cover min-h-[240px]" data-alt="A minimalist architectural photograph of a modern hyperscale data center corridor with clean white server racks, subtle cool blue indicator lights, and crisp geometric lines. Soft, even overhead lighting creates a calm, high-key editorial aesthetic in a neutral light palette with slate grays and pure whites." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDrLIMMVIgTpCGlWTjBOy7c43oZVihx7-6Km1pdiZY0zTBggnxtCNzeAggcnbHWr4TKA8bVqLeAcNe7dKOnYGjR0Cj_iG1ABHqNNhCBhb5SLtLzWgaqKLMRPLh0TaGrRhT9JjduNZop1Z1QZqGVRsk3TU-HWSV-G-18nn5WeY3Q0ow7HLK-gV7GS6fc6UbCgqKrRwnStMyAxoYu-b6_WviW7W3OCwfK4zDE-Qi0PnkH"/>
+</div>
+</div>
+</article>
+<!-- Secondary Stories Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<article class="bg-surface-container-lowest border border-outline-variant rounded-xl p-5">
+<div class="flex items-center gap-2 mb-2.5">
+<span class="px-2 py-0.5 rounded-lg bg-surface-container text-on-surface-variant text-label-sm font-label-sm">Layer 2</span>
+<span class="text-label-sm font-label-sm text-outline">1h ago</span>
+</div>
+<h2 class="text-headline-sm font-headline-sm text-on-surface mb-2">Ethereum Blob Fee Market Stabilizes Following Rollup Batch Compression Upgrade</h2>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Major optimistic and zero-knowledge rollups report a 38% reduction in calldata overhead over the past seven days.</p>
+</article>
+<article class="bg-surface-container-lowest border border-outline-variant rounded-xl p-5">
+<div class="flex items-center gap-2 mb-2.5">
+<span class="px-2 py-0.5 rounded-lg bg-surface-container text-on-surface-variant text-label-sm font-label-sm">Semiconductors</span>
+<span class="text-label-sm font-label-sm text-outline">3h ago</span>
+</div>
+<h2 class="text-headline-sm font-headline-sm text-on-surface mb-2">TSMC Expands CoWoS Packaging Capacity Ahead of Q4 Accelerator Ramps</h2>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Supply chain checks indicate advanced packaging lead times are normalizing as new substrate lines come online.</p>
+</article>
+</div>
+</div>
+<!-- 4-Column Market Watchlist Sidebar -->
+<aside class="col-span-12 lg:col-span-4">
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-5">
+<div class="flex items-center justify-between pb-3 border-b border-outline-variant">
+<h2 class="text-title-md font-title-md text-on-surface">Market Watchlist</h2>
+<span class="text-label-sm font-label-sm text-outline">24h</span>
+</div>
+<div class="divide-y divide-outline-variant">
+<div class="py-3 flex items-center justify-between">
+<div>
+<div class="text-label-md font-label-md text-on-surface">BTC</div>
+<div class="text-label-sm font-label-sm text-on-surface-variant">Bitcoin</div>
+</div>
+<div class="text-right tabular-nums">
+<div class="text-label-md font-label-md text-on-surface">$94,218.40</div>
+<div class="text-label-sm font-label-sm text-primary">+2.14%</div>
+</div>
+</div>
+<div class="py-3 flex items-center justify-between">
+<div>
+<div class="text-label-md font-label-md text-on-surface">ETH</div>
+<div class="text-label-sm font-label-sm text-on-surface-variant">Ethereum</div>
+</div>
+<div class="text-right tabular-nums">
+<div class="text-label-md font-label-md text-on-surface">$3,412.85</div>
+<div class="text-label-sm font-label-sm text-primary">+1.48%</div>
+</div>
+</div>
+<div class="py-3 flex items-center justify-between">
+<div>
+<div class="text-label-md font-label-md text-on-surface">SOL</div>
+<div class="text-label-sm font-label-sm text-on-surface-variant">Solana</div>
+</div>
+<div class="text-right tabular-nums">
+<div class="text-label-md font-label-md text-on-surface">$188.60</div>
+<div class="text-label-sm font-label-sm text-error">-0.72%</div>
+</div>
+</div>
+</div>
+</div>
+</aside>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full bg-surface-container-lowest border-t border-outline-variant">
+<div class="flex flex-col md:flex-row justify-between items-center w-full max-w-7xl mx-auto px-margin py-space-lg">
+<span class="text-body-sm font-body-sm text-on-surface-variant">© 2025 TechPulse. All rights reserved.</span>
+<div class="flex items-center gap-6 mt-3 md:mt-0">
+<a class="text-label-md font-label-md text-primary font-semibold" href="#">Home</a>
+<a class="text-label-md font-label-md text-on-surface-variant" href="#">Market</a>
+<a class="text-label-md font-label-md text-on-surface-variant" href="#">Search</a>
+</div>
+</div>
+</footer>
+</div>
+<!-- Subtle Dimmed Background Overlay -->
+<div aria-hidden="true" class="fixed inset-0 z-40 bg-on-surface/30 transition-opacity duration-200" id="drawer-overlay"></div>
+<!-- Right-Side Slide-Out BookmarkDrawer (420px wide, crisp white #FFFFFF, 1px left border) -->
+<aside aria-labelledby="drawer-title" aria-modal="true" class="fixed top-0 right-0 z-50 h-full w-full max-w-[420px] bg-surface-container-lowest border-l border-outline-variant flex flex-col" id="reading-list-drawer" role="dialog">
+<!-- Drawer Header -->
+<div class="px-6 py-5 border-b border-outline-variant flex items-center justify-between shrink-0">
+<div class="flex items-center gap-2.5">
+<h2 class="text-headline-sm font-headline-sm text-on-surface" id="drawer-title">Reading List</h2>
+<span class="inline-flex items-center justify-center px-2 py-0.5 rounded-lg bg-surface-container text-on-surface-variant text-label-sm font-label-sm tabular-nums" id="saved-count-badge">3</span>
+</div>
+<button aria-label="Close Reading List" class="p-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary-container focus:ring-offset-2" id="close-drawer-btn" type="button">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<!-- Scrollable List of Saved Articles -->
+<div class="flex-1 overflow-y-auto divide-y divide-outline-variant" id="saved-articles-list">
+<!-- Saved Article 1 -->
+<article class="saved-item px-6 py-5 hover:bg-surface-container-low/50 transition-colors duration-150">
+<div class="flex items-center gap-1.5 mb-2">
+<span class="px-2 py-0.5 rounded-lg bg-surface-container text-on-surface-variant text-label-sm font-label-sm">AI</span>
+<span class="px-2 py-0.5 rounded-lg bg-surface-container text-on-surface-variant text-label-sm font-label-sm">Infrastructure</span>
+</div>
+<h3 class="text-title-md font-title-md text-on-surface mb-3 leading-snug">
+<a class="hover:text-primary transition-colors duration-150 focus:outline-none focus:underline" href="#article-1">
+            Hyperscalers Shift Capex Toward Custom Inference Silicon as Training Costs Plateau
+          </a>
+</h3>
+<div class="flex items-center justify-between">
+<a class="inline-flex items-center gap-1 text-label-sm font-label-sm text-primary hover:underline focus:outline-none focus:ring-2 focus:ring-primary-container focus:ring-offset-2 rounded" href="#article-1">
+<span>Read article</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+<button aria-label="Remove bookmark" class="remove-bookmark-btn inline-flex items-center gap-1 px-2 py-1 rounded-lg text-label-sm font-label-sm text-on-surface-variant hover:text-error hover:bg-error-container/30 transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary-container focus:ring-offset-2" type="button">
+<span class="material-symbols-outlined text-[16px]">bookmark_remove</span>
+<span>Remove</span>
+</button>
+</div>
+</article>
+<!-- Saved Article 2 -->
+<article class="saved-item px-6 py-5 hover:bg-surface-container-low/50 transition-colors duration-150">
+<div class="flex items-center gap-1.5 mb-2">
+<span class="px-2 py-0.5 rounded-lg bg-surface-container text-on-surface-variant text-label-sm font-label-sm">Layer 2</span>
+<span class="px-2 py-0.5 rounded-lg bg-surface-container text-on-surface-variant text-label-sm font-label-sm">Ethereum</span>
+</div>
+<h3 class="text-title-md font-title-md text-on-surface mb-3 leading-snug">
+<a class="hover:text-primary transition-colors duration-150 focus:outline-none focus:underline" href="#article-2">
+            Ethereum Blob Fee Market Stabilizes Following Rollup Batch Compression Upgrade
+          </a>
+</h3>
+<div class="flex items-center justify-between">
+<a class="inline-flex items-center gap-1 text-label-sm font-label-sm text-primary hover:underline focus:outline-none focus:ring-2 focus:ring-primary-container focus:ring-offset-2 rounded" href="#article-2">
+<span>Read article</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+<button aria-label="Remove bookmark" class="remove-bookmark-btn inline-flex items-center gap-1 px-2 py-1 rounded-lg text-label-sm font-label-sm text-on-surface-variant hover:text-error hover:bg-error-container/30 transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary-container focus:ring-offset-2" type="button">
+<span class="material-symbols-outlined text-[16px]">bookmark_remove</span>
+<span>Remove</span>
+</button>
+</div>
+</article>
+<!-- Saved Article 3 -->
+<article class="saved-item px-6 py-5 hover:bg-surface-container-low/50 transition-colors duration-150">
+<div class="flex items-center gap-1.5 mb-2">
+<span class="px-2 py-0.5 rounded-lg bg-surface-container text-on-surface-variant text-label-sm font-label-sm">DeFi</span>
+<span class="px-2 py-0.5 rounded-lg bg-surface-container text-on-surface-variant text-label-sm font-label-sm">Markets</span>
+</div>
+<h3 class="text-title-md font-title-md text-on-surface mb-3 leading-snug">
+<a class="hover:text-primary transition-colors duration-150 focus:outline-none focus:underline" href="#article-3">
+            Institutional Stablecoin Settlement Volume Reaches Quarterly Highs Across Regulated Venues
+          </a>
+</h3>
+<div class="flex items-center justify-between">
+<a class="inline-flex items-center gap-1 text-label-sm font-label-sm text-primary hover:underline focus:outline-none focus:ring-2 focus:ring-primary-container focus:ring-offset-2 rounded" href="#article-3">
+<span>Read article</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+<button aria-label="Remove bookmark" class="remove-bookmark-btn inline-flex items-center gap-1 px-2 py-1 rounded-lg text-label-sm font-label-sm text-on-surface-variant hover:text-error hover:bg-error-container/30 transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary-container focus:ring-offset-2" type="button">
+<span class="material-symbols-outlined text-[16px]">bookmark_remove</span>
+<span>Remove</span>
+</button>
+</div>
+</article>
+</div>
+<!-- Empty State (hidden by default) -->
+<div class="hidden flex-1 flex-col items-center justify-center px-6 py-12 text-center" id="empty-state">
+<span class="material-symbols-outlined text-[32px] text-outline mb-3">bookmark_border</span>
+<p class="text-title-md font-title-md text-on-surface mb-1">No saved articles</p>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Bookmark stories from the feed to read them later.</p>
+</div>
+<!-- Drawer Footer -->
+<div class="px-6 py-4 border-t border-outline-variant bg-surface-container-lowest shrink-0 flex items-center justify-between">
+<span class="text-label-sm font-label-sm text-on-surface-variant">Synced locally</span>
+<button class="px-4 py-2 rounded-lg border border-outline-variant bg-surface-container-lowest text-label-md font-label-md text-on-surface hover:bg-surface-container-low transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary-container focus:ring-offset-2" id="clear-all-btn" type="button">
+        Clear All
+      </button>
+</div>
+</aside>
+<script>
+    (function () {
+      const drawer = document.getElementById('reading-list-drawer');
+      const overlay = document.getElementById('drawer-overlay');
+      const closeBtn = document.getElementById('close-drawer-btn');
+      const openBtn = document.getElementById('open-drawer-btn');
+      const list = document.getElementById('saved-articles-list');
+      const emptyState = document.getElementById('empty-state');
+      const countBadge = document.getElementById('saved-count-badge');
+      const clearAllBtn = document.getElementById('clear-all-btn');
+
+      function updateCount() {
+        const items = list.querySelectorAll('.saved-item');
+        const count = items.length;
+        countBadge.textContent = count;
+        if (count === 0) {
+          list.classList.add('hidden');
+          emptyState.classList.remove('hidden');
+          emptyState.classList.add('flex');
+          clearAllBtn.disabled = true;
+          clearAllBtn.classList.add('opacity-50', 'cursor-not-allowed');
+        }
+      }
+
+      function closeDrawer() {
+        drawer.classList.add('translate-x-full');
+        overlay.classList.add('opacity-0', 'pointer-events-none');
+      }
+
+      function openDrawer() {
+        drawer.classList.remove('translate-x-full');
+        overlay.classList.remove('opacity-0', 'pointer-events-none');
+      }
+
+      closeBtn.addEventListener('click', closeDrawer);
+      overlay.addEventListener('click', closeDrawer);
+      if (openBtn) {
+        openBtn.addEventListener('click', openDrawer);
+      }
+
+      list.addEventListener('click', function (e) {
+        const removeBtn = e.target.closest('.remove-bookmark-btn');
+        if (removeBtn) {
+          const item = removeBtn.closest('.saved-item');
+          if (item) {
+            item.remove();
+            updateCount();
+          }
+        }
+      });
+
+      clearAllBtn.addEventListener('click', function () {
+        list.innerHTML = '';
+        updateCount();
+      });
+    })();
+  </script>
+</body></html>

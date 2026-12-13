@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Market — TechPulse</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-secondary-fixed-variant": "#31447b",
+            "inverse-on-surface": "#f3f0f4",
+            "surface-container-low": "#f6f2f7",
+            "secondary-fixed-dim": "#b4c5ff",
+            "surface-container-lowest": "#ffffff",
+            "error": "#ba1a1a",
+            "surface-dim": "#dcd9dd",
+            "primary": "#004ac6",
+            "outline": "#737686",
+            "on-tertiary-container": "#ffede6",
+            "surface-variant": "#e4e1e6",
+            "on-primary-fixed": "#00174b",
+            "on-secondary-container": "#394c84",
+            "tertiary-fixed": "#ffdbcd",
+            "on-primary": "#ffffff",
+            "surface-tint": "#0053db",
+            "outline-variant": "#c3c6d7",
+            "primary-fixed-dim": "#b4c5ff",
+            "tertiary": "#943700",
+            "inverse-surface": "#303033",
+            "surface-container-high": "#eae7eb",
+            "secondary": "#495c95",
+            "surface-container-highest": "#e4e1e6",
+            "inverse-primary": "#b4c5ff",
+            "on-surface-variant": "#434655",
+            "on-tertiary-fixed-variant": "#7d2d00",
+            "tertiary-container": "#bc4800",
+            "primary-fixed": "#dbe1ff",
+            "on-error-container": "#93000a",
+            "surface-container": "#f0edf1",
+            "background": "#fbf8fc",
+            "surface": "#fbf8fc",
+            "secondary-fixed": "#dbe1ff",
+            "surface-bright": "#fbf8fc",
+            "on-primary-container": "#eeefff",
+            "on-error": "#ffffff",
+            "on-primary-fixed-variant": "#003ea8",
+            "on-background": "#1b1b1e",
+            "on-surface": "#1b1b1e",
+            "tertiary-fixed-dim": "#ffb596",
+            "on-secondary": "#ffffff",
+            "on-secondary-fixed": "#00174b",
+            "primary-container": "#2563eb",
+            "on-tertiary-fixed": "#360f00",
+            "secondary-container": "#acbfff",
+            "error-container": "#ffdad6",
+            "on-tertiary": "#ffffff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "gutter": "1.5rem",
+            "space-xs": "0.25rem",
+            "space-md": "1rem",
+            "space-sm": "0.5rem",
+            "space-lg": "1.5rem",
+            "space-xl": "2rem",
+            "margin": "1.5rem"
+          },
+          "fontFamily": {
+            "headline-lg-mobile": ["Inter"],
+            "label-md": ["Inter"],
+            "headline-md": ["Inter"],
+            "body-sm": ["Inter"],
+            "title-md": ["Inter"],
+            "body-md": ["Inter"],
+            "headline-sm": ["Inter"],
+            "headline-lg": ["Inter"],
+            "body-lg": ["Inter"],
+            "label-sm": ["Inter"]
+          },
+          "fontSize": {
+            "headline-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "label-md": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-sm": ["14px", { "lineHeight": "22px", "fontWeight": "400" }],
+            "title-md": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "body-md": ["16px", { "lineHeight": "26px", "fontWeight": "400" }],
+            "headline-sm": ["18px", { "lineHeight": "26px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.025em", "fontWeight": "700" }],
+            "body-lg": ["18px", { "lineHeight": "30px", "fontWeight": "400" }],
+            "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }]
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-background text-on-surface font-body-md text-body-md antialiased min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="bg-surface-container-lowest dark:bg-inverse-surface border-b border-outline-variant dark:border-outline w-full">
+<div class="flex justify-between items-center w-full max-w-7xl mx-auto px-margin h-16">
+<div class="flex items-center gap-space-xl">
+<a class="text-headline-md font-headline-md text-on-surface dark:text-inverse-on-surface tracking-tight focus:outline-none focus:ring-2 focus:ring-primary-container focus:ring-offset-2 rounded" href="/">
+          TechPulse
+        </a>
+<nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-space-lg">
+<a class="text-label-md font-label-md text-on-surface-variant dark:text-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface hover:bg-surface-container-low dark:hover:bg-surface-variant px-space-sm py-space-xs rounded transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary-container focus:ring-offset-2" href="/">
+            Home
+          </a>
+<a aria-current="page" class="text-label-md font-label-md text-primary dark:text-inverse-primary font-semibold border-b-2 border-primary dark:border-inverse-primary pb-1 px-space-sm py-space-xs transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary-container focus:ring-offset-2" href="/market">
+            Market
+          </a>
+<a class="text-label-md font-label-md text-on-surface-variant dark:text-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface hover:bg-surface-container-low dark:hover:bg-surface-variant px-space-sm py-space-xs rounded transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary-container focus:ring-offset-2" href="/search">
+            Search
+          </a>
+</nav>
+</div>
+<div class="flex items-center gap-space-sm">
+<button aria-label="Bookmarks" class="p-space-sm rounded text-on-surface-variant dark:text-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface hover:bg-surface-container-low dark:hover:bg-surface-variant transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary-container focus:ring-offset-2" type="button">
+<span class="material-symbols-outlined text-title-md leading-none align-middle">bookmark</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 w-full max-w-7xl mx-auto px-margin py-space-xl">
+<!-- Page Header -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-space-md mb-space-lg">
+<div>
+<h1 class="text-headline-lg font-headline-lg text-on-surface mb-space-xs">Market</h1>
+<p class="text-body-md font-body-md text-on-surface-variant">
+          Top 10 cryptocurrency assets ranked by market capitalization with real-time USD pricing.
+        </p>
+</div>
+<div class="flex flex-col sm:flex-row sm:items-center gap-space-sm sm:gap-space-md text-label-sm font-label-sm text-on-surface-variant">
+<span>Last Updated: May 14, 2025, 14:32 UTC</span>
+<span class="hidden sm:inline text-outline-variant">•</span>
+<span>Data source: CoinPaprika</span>
+</div>
+</div>
+<!-- Market Table Card -->
+<section aria-label="Top 10 Cryptocurrency Assets" class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-outline-variant bg-surface-container-low">
+<th class="py-space-md px-space-lg text-label-sm font-label-sm text-on-surface-variant w-20" scope="col">Rank</th>
+<th class="py-space-md px-space-lg text-label-sm font-label-sm text-on-surface-variant" scope="col">Name</th>
+<th class="py-space-md px-space-lg text-label-sm font-label-sm text-on-surface-variant w-32" scope="col">Symbol</th>
+<th class="py-space-md px-space-lg text-label-sm font-label-sm text-on-surface-variant text-right" scope="col">USD Price</th>
+<th class="py-space-md px-space-lg text-label-sm font-label-sm text-on-surface-variant text-right" scope="col">24h Change</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<tr class="hover:bg-surface-container-low transition-colors duration-150">
+<td class="py-space-md px-space-lg text-body-sm font-body-sm text-on-surface-variant tabular-nums">1</td>
+<td class="py-space-md px-space-lg text-title-md font-title-md text-on-surface">Bitcoin</td>
+<td class="py-space-md px-space-lg text-label-md font-label-md text-on-surface-variant">BTC</td>
+<td class="py-space-md px-space-lg text-body-sm font-body-sm text-on-surface text-right tabular-nums">$103,420.50</td>
+<td class="py-space-md px-space-lg text-body-sm font-body-sm text-primary text-right tabular-nums font-medium">+2.45%</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors duration-150">
+<td class="py-space-md px-space-lg text-body-sm font-body-sm text-on-surface-variant tabular-nums">2</td>
+<td class="py-space-md px-space-lg text-title-md font-title-md text-on-surface">Ethereum</td>
+<td class="py-space-md px-space-lg text-label-md font-label-md text-on-surface-variant">ETH</td>
+<td class="py-space-md px-space-lg text-body-sm font-body-sm text-on-surface text-right tabular-nums">$2,618.40</td>
+<td class="py-space-md px-space-lg text-body-sm font-body-sm text-primary text-right tabular-nums font-medium">+4.12%</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors duration-150">
+<td class="py-space-md px-space-lg text-body-sm font-body-sm text-on-surface-variant tabular-nums">3</td>
+<td class="py-space-md px-space-lg text-title-md font-title-md text-on-surface">Tether</td>
+<td class="py-space-md px-space-lg text-label-md font-label-md text-on-surface-variant">USDT</td>
+<td class="py-space-md px-space-lg text-body-sm font-body-sm text-on-surface text-right tabular-nums">$1.00</td>
+<td class="py-space-md px-space-lg text-body-sm font-body-sm text-on-surface-variant text-right tabular-nums font-medium">0.00%</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors duration-150">
+<td class="py-space-md px-space-lg text-body-sm font-body-sm text-on-surface-variant tabular-nums">4</td>
+<td class="py-space-md px-space-lg text-title-md font-title-md text-on-surface">XRP</td>
+<td class="py-space-md px-space-lg text-label-md font-label-md text-on-surface-variant">XRP</td>
+<td class="py-space-md px-space-lg text-body-sm font-body-sm text-on-surface text-right tabular-nums">$2.54</td>
+<td class="py-space-md px-space-lg text-body-sm font-body-sm text-error text-right tabular-nums font-medium">-1.18%</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors duration-150">
+<td class="py-space-md px-space-lg text-body-sm font-body-sm text-on-surface-variant tabular-nums">5</td>
+<td class="py-space-md px-space-lg text-title-md font-title-md text-on-surface">BNB</td>
+<td class="py-space-md px-space-lg text-label-md font-label-md text-on-surface-variant">BNB</td>
+<td class="py-space-md px-space-lg text-body-sm font-body-sm text-on-surface text-right tabular-nums">$658.90</td>
+<td class="py-space-md px-space-lg text-body-sm font-body-sm text-primary text-right tabular-nums font-medium">+0.84%</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors duration-150">
+<td class="py-space-md px-space-lg text-body-sm font-body-sm text-on-surface-variant tabular-nums">6</td>
+<td class="py-space-md px-space-lg text-title-md font-title-md text-on-surface">Solana</td>
+<td class="py-space-md px-space-lg text-label-md font-label-md text-on-surface-variant">SOL</td>
+<td class="py-space-md px-space-lg text-body-sm font-body-sm text-on-surface text-right tabular-nums">$176.35</td>
+<td class="py-space-md px-space-lg text-body-sm font-body-sm text-primary text-right tabular-nums font-medium">+3.67%</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors duration-150">
+<td class="py-space-md px-space-lg text-body-sm font-body-sm text-on-surface-variant tabular-nums">7</td>
+<td class="py-space-md px-space-lg text-title-md font-title-md text-on-surface">USDC</td>
+<td class="py-space-md px-space-lg text-label-md font-label-md text-on-surface-variant">USDC</td>
+<td class="py-space-md px-space-lg text-body-sm font-body-sm text-on-surface text-right tabular-nums">$1.00</td>
+<td class="py-space-md px-space-lg text-body-sm font-body-sm text-on-surface-variant text-right tabular-nums font-medium">0.00%</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors duration-150">
+<td class="py-space-md px-space-lg text-body-sm font-body-sm text-on-surface-variant tabular-nums">8</td>
+<td class="py-space-md px-space-lg text-title-md font-title-md text-on-surface">Dogecoin</td>
+<td class="py-space-md px-space-lg text-label-md font-label-md text-on-surface-variant">DOGE</td>
+<td class="py-space-md px-space-lg text-body-sm font-body-sm text-on-surface text-right tabular-nums">$0.2284</td>
+<td class="py-space-md px-space-lg text-body-sm font-body-sm text-error text-right tabular-nums font-medium">-2.31%</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors duration-150">
+<td class="py-space-md px-space-lg text-body-sm font-body-sm text-on-surface-variant tabular-nums">9</td>
+<td class="py-space-md px-space-lg text-title-md font-title-md text-on-surface">Cardano</td>
+<td class="py-space-md px-space-lg text-label-md font-label-md text-on-surface-variant">ADA</td>
+<td class="py-space-md px-space-lg text-body-sm font-body-sm text-on-surface text-right tabular-nums">$0.7942</td>
+<td class="py-space-md px-space-lg text-body-sm font-body-sm text-primary text-right tabular-nums font-medium">+1.56%</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors duration-150">
+<td class="py-space-md px-space-lg text-body-sm font-body-sm text-on-surface-variant tabular-nums">10</td>
+<td class="py-space-md px-space-lg text-title-md font-title-md text-on-surface">TRON</td>
+<td class="py-space-md px-space-lg text-label-md font-label-md text-on-surface-variant">TRX</td>
+<td class="py-space-md px-space-lg text-body-sm font-body-sm text-on-surface text-right tabular-nums">$0.2715</td>
+<td class="py-space-md px-space-lg text-body-sm font-body-sm text-error text-right tabular-nums font-medium">-0.42%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest dark:bg-inverse-surface border-t border-outline-variant dark:border-outline w-full mt-auto">
+<div class="flex flex-col md:flex-row justify-between items-center w-full max-w-7xl mx-auto px-margin py-space-lg gap-space-md">
+<p class="text-body-sm font-body-sm text-on-surface-variant dark:text-surface-variant">
+        © 2025 TechPulse. All rights reserved.
+      </p>
+<nav aria-label="Footer Navigation" class="flex items-center gap-space-lg">
+<a class="text-label-md font-label-md text-on-surface-variant dark:text-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface hover:bg-surface-container-low dark:hover:bg-surface-variant px-space-sm py-space-xs rounded transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary-container focus:ring-offset-2" href="/">
+          Home
+        </a>
+<a aria-current="page" class="text-label-md font-label-md text-primary dark:text-inverse-primary font-semibold px-space-sm py-space-xs rounded transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary-container focus:ring-offset-2" href="/market">
+          Market
+        </a>
+<a class="text-label-md font-label-md text-on-surface-variant dark:text-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface hover:bg-surface-container-low dark:hover:bg-surface-variant px-space-sm py-space-xs rounded transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary-container focus:ring-offset-2" href="/search">
+          Search
+        </a>
+</nav>
+</div>
+</footer>
+</body></html>

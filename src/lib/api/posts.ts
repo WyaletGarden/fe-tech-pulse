@@ -1,35 +1,28 @@
 import type { Post, PostsResponse } from "@/types/post";
+import {
+  fetchValidatedJson,
+  PostsApiError,
+} from "./post-fetch.ts";
+import {
+  isPost,
+  isPostsResponse,
+  isTagsResponse,
+} from "./post-validation.ts";
 
 const API_BASE_URL = (
   process.env.NEXT_PUBLIC_POSTS_API_URL ?? "https://dummyjson.com"
 ).replace(/\/+$/, "");
 
-export class PostsApiError extends Error {
-  constructor(
-    public readonly status: number,
-    statusText: string,
-    url: string
-  ) {
-    super(`Posts API request failed (${status} ${statusText}): ${url}`);
-    this.name = "PostsApiError";
-  }
-}
-
-async function fetchJson<T>(
+function fetchJson<T>(
   url: string,
+  validate: (value: unknown) => value is T,
   options: RequestInit = { cache: "force-cache" }
 ): Promise<T> {
-  const response = await fetch(url, options);
-
-  if (!response.ok) {
-    throw new PostsApiError(response.status, response.statusText, url);
-  }
-
-  return response.json() as Promise<T>;
+  return fetchValidatedJson(url, validate, options);
 }
 
 export function getTags(): Promise<string[]> {
-  return fetchJson<string[]>(`${API_BASE_URL}/posts/tag-list`);
+  return fetchJson(`${API_BASE_URL}/posts/tag-list`, isTagsResponse);
 }
 
 export function getFeaturedPosts(): Promise<PostsResponse> {
@@ -39,20 +32,30 @@ export function getFeaturedPosts(): Promise<PostsResponse> {
     order: "desc",
   });
 
-  return fetchJson<PostsResponse>(`${API_BASE_URL}/posts?${query}`);
+  return fetchJson(
+    `${API_BASE_URL}/posts?${query}`,
+    isPostsResponse
+  );
 }
 
 export async function getPostById(id: number): Promise<Post | null> {
   try {
-    return await fetchJson<Post>(
+    return await fetchJson(
       `${API_BASE_URL}/posts/${id}`,
+      isPost,
       { next: { revalidate: 30 } }
     );
   } catch (error) {
-    if (error instanceof PostsApiError && error.status === 404) {
+    if (
+      error instanceof PostsApiError &&
+      error.kind === "http" &&
+      error.status === 404
+    ) {
       return null;
     }
 
     throw error;
   }
 }
+
+export { PostsApiError };

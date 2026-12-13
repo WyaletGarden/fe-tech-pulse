@@ -1,14 +1,21 @@
-﻿"use client";
+"use client";
 
 import {
   createContext,
   useContext,
-  useState,
   useEffect,
+  useRef,
+  useState,
   type ReactNode,
 } from "react";
 
 import type { Post } from "@/types/post";
+import {
+  loadReadingList,
+  resetStoredReadingList,
+  READING_LIST_STORAGE_KEY,
+  type PersistenceStatus,
+} from "@/lib/reading-list-storage";
 
 interface ReadingListContextType {
   bookmarks: Post[];
@@ -18,150 +25,121 @@ interface ReadingListContextType {
   clearAllBookmarks: () => void;
   isBookmarked: (id: number) => boolean;
   isHydrated: boolean;
+  persistenceStatus: PersistenceStatus;
+  resetCorruptedStorage: () => void;
 }
 
 const ReadingListContext =
-  createContext<ReadingListContextType | undefined>(
-    undefined
-  );
+  createContext<ReadingListContextType | undefined>(undefined);
 
-const STORAGE_KEY = "techpulse_saved_posts";
-const LEGACY_STORAGE_KEY = "techpulse-reading-list";
-
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === "object" && value !== null;
-}
-
-function isNonNegativeInteger(value: unknown): value is number {
-  return typeof value === "number" && Number.isSafeInteger(value) && value >= 0;
-}
-
-function isPositiveInteger(value: unknown): value is number {
-  return typeof value === "number" && Number.isSafeInteger(value) && value > 0;
-}
-
-function isValidPost(value: unknown): value is Post {
-  if (!isRecord(value) || !isRecord(value.reactions)) {
-    return false;
-  }
-
-  return (
-    isPositiveInteger(value.id) &&
-    typeof value.title === "string" &&
-    typeof value.body === "string" &&
-    Array.isArray(value.tags) &&
-    value.tags.every((tag: unknown) => typeof tag === "string") &&
-    isNonNegativeInteger(value.reactions.likes) &&
-    isNonNegativeInteger(value.reactions.dislikes) &&
-    isNonNegativeInteger(value.views) &&
-    isPositiveInteger(value.userId)
-  );
-}
-
-function parseBookmarks(value: string | null): Post[] {
-  if (value === null) {
-    return [];
-  }
-
-  try {
-    const parsed: unknown = JSON.parse(value);
-    if (!Array.isArray(parsed)) {
-      return [];
-    }
-
-    const seenIds = new Set<number>();
-    return parsed.filter((item: unknown): item is Post => {
-      if (!isValidPost(item) || seenIds.has(item.id)) {
-        return false;
-      }
-
-      seenIds.add(item.id);
-      return true;
-    });
-  } catch {
-    return [];
-  }
-}
-
-export function ReadingListProvider({
-  children,
-}: {
-  children: ReactNode;
-}) {
+export function ReadingListProvider({ children }: { children: ReactNode }) {
   const [bookmarks, setBookmarks] = useState<Post[]>([]);
+  const bookmarksRef = useRef<Post[]>([]);
   const [isHydrated, setIsHydrated] = useState(false);
-  const [storageReady, setStorageReady] = useState(false);
+  const [canPersist, setCanPersist] = useState(false);
+  const [persistenceStatus, setPersistenceStatus] =
+    useState<PersistenceStatus>("loading");
 
   useEffect(() => {
+    let result;
     try {
-      const stored = window.localStorage.getItem(STORAGE_KEY);
-
-      if (stored !== null) {
-        // eslint-disable-next-line react-hooks/set-state-in-effect -- Restore persisted browser state after mount
-        setBookmarks(parseBookmarks(stored));
-      } else {
-        const legacyStored = window.localStorage.getItem(LEGACY_STORAGE_KEY);
-        if (legacyStored !== null) {
-          setBookmarks(parseBookmarks(legacyStored));
-        }
-      }
-      setStorageReady(true);
-    } catch (error) {
-      console.error("Failed to load bookmarks:", error);
-    } finally {
-      setIsHydrated(true);
+      result = loadReadingList(window.localStorage);
+    } catch {
+      result = {
+        bookmarks: [],
+        persistenceStatus: "memory-only" as const,
+        canPersist: false,
+      };
+      console.error("Unable to read the saved reading list from browser storage.");
     }
+
+    bookmarksRef.current = result.bookmarks;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- Restore persisted browser state after mount
+    setBookmarks(result.bookmarks);
+    setCanPersist(result.canPersist);
+    setPersistenceStatus(result.persistenceStatus);
+    setIsHydrated(true);
   }, []);
 
-  useEffect(() => {
-    if (!isHydrated || !storageReady) return;
+  const commitBookmarks = (nextBookmarks: Post[]) => {
+    bookmarksRef.current = nextBookmarks;
+    setBookmarks(nextBookmarks);
+
+    if (!canPersist) return;
 
     try {
       window.localStorage.setItem(
-        STORAGE_KEY,
-        JSON.stringify(bookmarks)
+        READING_LIST_STORAGE_KEY,
+        JSON.stringify(nextBookmarks)
       );
-      window.localStorage.removeItem(LEGACY_STORAGE_KEY);
-    } catch (error) {
-      console.error("Failed to save bookmarks:", error);
-    }
-  }, [bookmarks, isHydrated, storageReady]);
-
-  const addBookmark = (post: Post) => {
-    setBookmarks((prev) => {
-      if (prev.some((item) => item.id === post.id)) {
-        return prev;
-      }
-
-      return [...prev, post];
-    });
-  };
-
-  const removeBookmark = (id: number) => {
-    setBookmarks((prev) =>
-      prev.filter((post) => post.id !== id)
-    );
-  };
-
-  const toggleBookmark = (post: Post) => {
-    setBookmarks((prev) =>
-      prev.some((item) => item.id === post.id)
-        ? prev.filter((item) => item.id !== post.id)
-        : [...prev, post]
-    );
-  };
-
-  const clearAllBookmarks = () => {
-    if (!isHydrated || bookmarks.length === 0) {
+    } catch {
+      setPersistenceStatus("memory-only");
+      console.error("Bookmarks could not be saved to browser storage.");
       return;
     }
 
-    setBookmarks([]);
+    try {
+      window.localStorage.removeItem("techpulse-reading-list");
+      setPersistenceStatus("available");
+    } catch {
+      setPersistenceStatus("saved-with-warning");
+      console.warn("Bookmarks were saved, but legacy storage cleanup failed.");
+    }
   };
 
-  const isBookmarked = (id: number): boolean => {
-    return bookmarks.some((post) => post.id === id);
+  const addBookmark = (post: Post) => {
+    if (bookmarksRef.current.some((item) => item.id === post.id)) return;
+    commitBookmarks([...bookmarksRef.current, post]);
   };
+
+  const removeBookmark = (id: number) => {
+    commitBookmarks(bookmarksRef.current.filter((post) => post.id !== id));
+  };
+
+  const toggleBookmark = (post: Post) => {
+    const nextBookmarks = bookmarksRef.current.some((item) => item.id === post.id)
+      ? bookmarksRef.current.filter((item) => item.id !== post.id)
+      : [...bookmarksRef.current, post];
+    commitBookmarks(nextBookmarks);
+  };
+
+  const clearAllBookmarks = () => {
+    if (!isHydrated || bookmarksRef.current.length === 0) return;
+    commitBookmarks([]);
+  };
+
+  const resetCorruptedStorage = () => {
+    if (!isHydrated || persistenceStatus !== "recovery-required") return;
+
+    const confirmed = window.confirm(
+      "This will replace unreadable saved bookmark data with an empty list. Continue?"
+    );
+    if (!confirmed) return;
+
+    let result;
+    try {
+      result = resetStoredReadingList(window.localStorage);
+    } catch {
+      setPersistenceStatus("recovery-required");
+      console.error("Saved bookmark data could not be reset.");
+      return;
+    }
+
+    if (!result.written) {
+      setPersistenceStatus(result.persistenceStatus);
+      setCanPersist(false);
+      console.error("Saved bookmark data could not be reset.");
+      return;
+    }
+
+    bookmarksRef.current = [];
+    setBookmarks([]);
+    setCanPersist(result.canPersist);
+    setPersistenceStatus(result.persistenceStatus);
+  };
+
+  const isBookmarked = (id: number): boolean =>
+    bookmarks.some((post) => post.id === id);
 
   return (
     <ReadingListContext.Provider
@@ -173,6 +151,8 @@ export function ReadingListProvider({
         clearAllBookmarks,
         isBookmarked,
         isHydrated,
+        persistenceStatus,
+        resetCorruptedStorage,
       }}
     >
       {children}
@@ -184,9 +164,7 @@ export function useReadingList() {
   const context = useContext(ReadingListContext);
 
   if (context === undefined) {
-    throw new Error(
-      "useReadingList must be used within ReadingListProvider"
-    );
+    throw new Error("useReadingList must be used within ReadingListProvider");
   }
 
   return context;

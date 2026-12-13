@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>TechPulse — System States</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-secondary-fixed-variant": "#31447b",
+            "inverse-on-surface": "#f3f0f4",
+            "surface-container-low": "#f6f2f7",
+            "secondary-fixed-dim": "#b4c5ff",
+            "surface-container-lowest": "#ffffff",
+            "error": "#ba1a1a",
+            "surface-dim": "#dcd9dd",
+            "primary": "#004ac6",
+            "outline": "#737686",
+            "on-tertiary-container": "#ffede6",
+            "surface-variant": "#e4e1e6",
+            "on-primary-fixed": "#00174b",
+            "on-secondary-container": "#394c84",
+            "tertiary-fixed": "#ffdbcd",
+            "on-primary": "#ffffff",
+            "surface-tint": "#0053db",
+            "outline-variant": "#c3c6d7",
+            "primary-fixed-dim": "#b4c5ff",
+            "tertiary": "#943700",
+            "inverse-surface": "#303033",
+            "surface-container-high": "#eae7eb",
+            "secondary": "#495c95",
+            "surface-container-highest": "#e4e1e6",
+            "inverse-primary": "#b4c5ff",
+            "on-surface-variant": "#434655",
+            "on-tertiary-fixed-variant": "#7d2d00",
+            "tertiary-container": "#bc4800",
+            "primary-fixed": "#dbe1ff",
+            "on-error-container": "#93000a",
+            "surface-container": "#f0edf1",
+            "background": "#fbf8fc",
+            "surface": "#fbf8fc",
+            "secondary-fixed": "#dbe1ff",
+            "surface-bright": "#fbf8fc",
+            "on-primary-container": "#eeefff",
+            "on-error": "#ffffff",
+            "on-primary-fixed-variant": "#003ea8",
+            "on-background": "#1b1b1e",
+            "on-surface": "#1b1b1e",
+            "tertiary-fixed-dim": "#ffb596",
+            "on-secondary": "#ffffff",
+            "on-secondary-fixed": "#00174b",
+            "primary-container": "#2563eb",
+            "on-tertiary-fixed": "#360f00",
+            "secondary-container": "#acbfff",
+            "error-container": "#ffdad6",
+            "on-tertiary": "#ffffff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "gutter": "1.5rem",
+            "space-xs": "0.25rem",
+            "space-md": "1rem",
+            "space-sm": "0.5rem",
+            "space-lg": "1.5rem",
+            "space-xl": "2rem",
+            "margin": "1.5rem"
+          },
+          "fontFamily": {
+            "headline-lg-mobile": ["Inter"],
+            "label-md": ["Inter"],
+            "headline-md": ["Inter"],
+            "body-sm": ["Inter"],
+            "title-md": ["Inter"],
+            "body-md": ["Inter"],
+            "headline-sm": ["Inter"],
+            "headline-lg": ["Inter"],
+            "body-lg": ["Inter"],
+            "label-sm": ["Inter"]
+          },
+          "fontSize": {
+            "headline-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "label-md": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-sm": ["14px", { "lineHeight": "22px", "fontWeight": "400" }],
+            "title-md": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "body-md": ["16px", { "lineHeight": "26px", "fontWeight": "400" }],
+            "headline-sm": ["18px", { "lineHeight": "26px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.025em", "fontWeight": "700" }],
+            "body-lg": ["18px", { "lineHeight": "30px", "fontWeight": "400" }],
+            "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen flex flex-col antialiased">
+<!-- TopNavBar -->
+<header class="bg-surface-container-lowest dark:bg-inverse-surface sticky top-0 z-30 h-16 flex items-center shadow-sm">
+<div class="flex justify-between items-center w-full max-w-7xl mx-auto px-margin">
+<div class="flex items-center gap-8">
+<a class="text-headline-md font-headline-md text-on-surface dark:text-inverse-on-surface tracking-tight" href="#">TechPulse</a>
+<nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-6">
+<a class="text-label-md font-label-md text-on-surface-variant dark:text-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface hover:bg-surface-container-low dark:hover:bg-surface-variant px-2 py-1 rounded-lg transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary-container focus:ring-offset-2" href="#">Home</a>
+<a class="text-label-md font-label-md text-on-surface-variant dark:text-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface hover:bg-surface-container-low dark:hover:bg-surface-variant px-2 py-1 rounded-lg transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary-container focus:ring-offset-2" href="#">Market</a>
+<a class="text-label-md font-label-md text-on-surface-variant dark:text-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface hover:bg-surface-container-low dark:hover:bg-surface-variant px-2 py-1 rounded-lg transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary-container focus:ring-offset-2" href="#">Search</a>
+</nav>
+</div>
+<div class="flex items-center gap-3">
+<button aria-label="Bookmarks" class="p-2 rounded-lg text-on-surface-variant dark:text-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface hover:bg-surface-container-low dark:hover:bg-surface-variant transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary-container focus:ring-offset-2" type="button">
+<span class="material-symbols-outlined text-[20px] leading-none" data-icon="bookmark">bookmark</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 w-full max-w-[1200px] mx-auto px-margin py-space-xl">
+<!-- Page Header -->
+<div class="mb-space-xl">
+<div class="flex items-center gap-2 mb-space-xs">
+<span class="px-2 py-0.5 rounded-lg bg-surface-container text-on-surface-variant text-label-sm font-label-sm">UI Kit</span>
+<span class="text-label-sm font-label-sm text-outline">System Feedback</span>
+</div>
+<h1 class="text-headline-lg font-headline-lg text-on-surface mb-space-xs">System States</h1>
+<p class="text-body-md font-body-md text-on-surface-variant max-w-2xl">Restrained, functional feedback patterns for missing routes, API interruptions, empty result sets, and local storage recovery.</p>
+</div>
+<!-- 2x2 Grid of System State Cards -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<!-- 1) Article Not Found / 404 -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 flex flex-col justify-between min-h-[300px] hover:border-outline transition-colors duration-150">
+<div>
+<div class="flex items-center justify-between mb-6">
+<span class="px-2.5 py-1 rounded-lg bg-surface-container text-on-surface-variant text-label-sm font-label-sm">404 Error</span>
+<span class="text-label-sm font-label-sm text-outline tabular-nums">HTTP 404</span>
+</div>
+<div class="flex flex-col items-start">
+<div class="w-10 h-10 rounded-lg bg-surface-container-low border border-outline-variant flex items-center justify-center mb-4 text-on-surface-variant">
+<span class="material-symbols-outlined text-[22px]" data-icon="find_in_page">find_in_page</span>
+</div>
+<h2 class="text-headline-sm font-headline-sm text-on-surface mb-2">Article Not Found</h2>
+<p class="text-body-sm font-body-sm text-on-surface-variant">The requested report or market analysis could not be located. It may have been archived or moved to a new URL.</p>
+</div>
+</div>
+<div class="mt-6 pt-4 border-t border-outline-variant flex items-center justify-between">
+<button class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-primary-container text-on-primary text-label-md font-label-md hover:bg-primary transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary-container focus:ring-offset-2" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="arrow_back">arrow_back</span>
+<span>Back to Home</span>
+</button>
+<span class="text-label-sm font-label-sm text-outline">Route: /articles/unknown</span>
+</div>
+</section>
+<!-- 2) API Error State (Market/Search) -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 flex flex-col justify-between min-h-[300px] hover:border-outline transition-colors duration-150">
+<div>
+<div class="flex items-center justify-between mb-6">
+<span class="px-2.5 py-1 rounded-lg bg-error-container text-on-error-container text-label-sm font-label-sm">API Error</span>
+<span class="text-label-sm font-label-sm text-outline">Market / Search</span>
+</div>
+<div class="flex flex-col items-start">
+<div class="w-10 h-10 rounded-lg bg-error-container/50 border border-outline-variant flex items-center justify-center mb-4 text-error">
+<span class="material-symbols-outlined text-[22px]" data-icon="cloud_off">cloud_off</span>
+</div>
+<h2 class="text-headline-sm font-headline-sm text-on-surface mb-2">Unable to Load Market Data</h2>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Real-time cryptocurrency tickers and search indices are temporarily unreachable. Check your connection and try again.</p>
+</div>
+</div>
+<div class="mt-6 pt-4 border-t border-outline-variant flex items-center justify-between">
+<button class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-primary-container text-on-primary text-label-md font-label-md hover:bg-primary transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary-container focus:ring-offset-2" id="retry-btn" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="refresh">refresh</span>
+<span>Retry</span>
+</button>
+<span class="text-label-sm font-label-sm text-outline tabular-nums">ERR_GATEWAY_TIMEOUT</span>
+</div>
+</section>
+<!-- 3) Empty State (No matching posts / Empty Reading List) -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 flex flex-col justify-between min-h-[300px] hover:border-outline transition-colors duration-150">
+<div>
+<div class="flex items-center justify-between mb-6">
+<span class="px-2.5 py-1 rounded-lg bg-surface-container text-on-surface-variant text-label-sm font-label-sm">Empty State</span>
+<span class="text-label-sm font-label-sm text-outline">Search / Reading List</span>
+</div>
+<div class="flex flex-col items-start">
+<div class="w-10 h-10 rounded-lg bg-surface-container-low border border-outline-variant flex items-center justify-center mb-4 text-on-surface-variant">
+<span class="material-symbols-outlined text-[22px]" data-icon="search_off">search_off</span>
+</div>
+<h2 class="text-headline-sm font-headline-sm text-on-surface mb-2">No Matching Posts</h2>
+<p class="text-body-sm font-body-sm text-on-surface-variant">No articles match your current query, or your Reading List is empty. Adjust your filters or return to the main editorial feed.</p>
+</div>
+</div>
+<div class="mt-6 pt-4 border-t border-outline-variant flex flex-wrap items-center gap-3">
+<button class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-surface-container-lowest border border-outline-variant text-on-surface text-label-md font-label-md hover:bg-surface-container-low transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary-container focus:ring-offset-2" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="close">close</span>
+<span>Clear Search</span>
+</button>
+<button class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-primary-container text-on-primary text-label-md font-label-md hover:bg-primary transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary-container focus:ring-offset-2" type="button">
+<span>Back to Home</span>
+</button>
+</div>
+</section>
+<!-- 4) Storage Warning & Recovery Confirmation -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 flex flex-col justify-between min-h-[300px] hover:border-outline transition-colors duration-150">
+<div>
+<div class="flex items-center justify-between mb-4">
+<span class="px-2.5 py-1 rounded-lg bg-tertiary-fixed text-on-tertiary-fixed-variant text-label-sm font-label-sm">Storage Warning</span>
+<button aria-label="Close" class="p-1 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary-container focus:ring-offset-2" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="close">close</span>
+</button>
+</div>
+<!-- Inline Warning Banner -->
+<div class="flex items-center gap-2.5 px-3 py-2.5 rounded-lg bg-tertiary-fixed/50 border border-outline-variant mb-4">
+<span class="material-symbols-outlined text-[18px] text-tertiary shrink-0" data-icon="warning">warning</span>
+<p class="text-body-sm font-body-sm text-on-tertiary-fixed font-medium">Bookmarks temporarily stored in memory only</p>
+</div>
+<h2 class="text-headline-sm font-headline-sm text-on-surface mb-2">Reading List data recovery required</h2>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Local browser storage could not be synchronized. Resetting will clear corrupted cache entries and restore default bookmarking.</p>
+</div>
+<div class="mt-6 pt-4 border-t border-outline-variant flex items-center justify-end gap-3">
+<button class="px-4 py-2 rounded-lg bg-surface-container-lowest border border-outline-variant text-on-surface text-label-md font-label-md hover:bg-surface-container-low transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary-container focus:ring-offset-2" type="button">
+            Close
+          </button>
+<button class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-error text-on-error text-label-md font-label-md hover:bg-on-error-container transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary-container focus:ring-offset-2" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="restart_alt">restart_alt</span>
+<span>Reset</span>
+</button>
+</div>
+</section>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest dark:bg-inverse-surface border-t border-outline-variant dark:border-outline mt-auto">
+<div class="flex flex-col md:flex-row justify-between items-center w-full max-w-7xl mx-auto px-margin py-space-lg gap-4">
+<p class="text-body-sm font-body-sm text-on-surface-variant dark:text-surface-variant">© 2025 TechPulse. All rights reserved.</p>
+<nav aria-label="Footer Navigation" class="flex items-center gap-6">
+<a class="text-label-md font-label-md text-on-surface-variant dark:text-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary-container focus:ring-offset-2" href="#">Home</a>
+<a class="text-label-md font-label-md text-on-surface-variant dark:text-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary-container focus:ring-offset-2" href="#">Market</a>
+<a class="text-label-md font-label-md text-on-surface-variant dark:text-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary-container focus:ring-offset-2" href="#">Search</a>
+</nav>
+</div>
+</footer>
+<script>
+    const retryBtn = document.getElementById('retry-btn');
+    if (retryBtn) {
+      retryBtn.addEventListener('click', () => {
+        const label = retryBtn.querySelector('span:last-child');
+        const originalText = label.textContent;
+        label.textContent = 'Retrying...';
+        retryBtn.disabled = true;
+        setTimeout(() => {
+          label.textContent = originalText;
+          retryBtn.disabled = false;
+        }, 800);
+      });
+    }
+  </script>
+</body></html>
