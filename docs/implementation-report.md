@@ -959,99 +959,163 @@ pnpm.cmd run start
 ---
 ## 9. Kiểm thử và nghiệm thu
 
-### 9.1. Đánh giá tổng thể dự án — Phase 9A Final Audit
-- Theo báo cáo Final Audit, dự án đạt Quality Score 75/100, có 6 findings từ FA-01 đến FA-06, không có finding mức Critical hoặc High.
-- Kết luận được ghi nhận tại thời điểm audit: NEEDS REMEDIATION.
-- Các vấn đề dưới đây được tóm lược theo phạm vi remediation Phase 9B; tên finding được diễn giải ngắn gọn, không thay thế nội dung chi tiết của báo cáo audit gốc.
+### 9.1. Final Audit — Phase 9A
+- Báo cáo Final Audit ghi nhận Quality Score 75/100, 6 findings (FA-01 đến FA-06), không có finding mức Critical hoặc High.
+- Kết luận tại thời điểm audit: NEEDS REMEDIATION.
 
-|Finding|Vấn đề|Phương án xử lý|
-|------|------|------|
-|FA-01|API response được tin cậy chủ yếu qua kiểu TypeScript, chưa validate đủ dữ liệu tại runtime|Bổ sung validators cho Post, PostsResponse và tags|
-|FA-02|Logic fetch và ánh xạ lỗi API chưa được dùng chung giữa Posts và Search|Tạo shared fetch utility và chuẩn hóa lỗi API|
-|FA-03|Reading List dùng storage key cũ, chưa có migration an toàn|Chuyển sang key hiện tại và migrate dữ liệu hợp lệ trước khi dọn key cũ|
-|FA-04|Dữ liệu LocalStorage chưa được validate đầy đủ và chưa xử lý duplicate nhất quán|Validate bookmark, giữ item hợp lệ và deduplicate theo post ID|
-|FA-05|Trạng thái persistence và phục hồi dữ liệu chưa được thể hiện rõ cho người dùng|Tách hydration khỏi persistence status; bổ sung memory-only warning và recovery confirmation|
-|FA-06|Chưa có automated regression tests bao phủ các ranh giới API và storage|Thêm Node.js test runner cho API validation và LocalStorage behavior|
+### 9.2. Remediation — Phase 9B
+- Bổ sung runtime validation cho `Post`, `PostsResponse` và tags tại `src/lib/api/post-validation.ts`.
+- Tạo shared `fetchValidatedJson()` tại `src/lib/api/post-fetch.ts` để chuẩn hóa lỗi network, HTTP, JSON không hợp lệ và response sai schema.
+- Cập nhật Posts API và Search sử dụng helper chung, giữ nguyên cache contract từng route.
+- Tách LocalStorage logic vào `src/lib/reading-list-storage.ts`; dùng key `techpulse_saved_posts`, migrate từ `techpulse-reading-list`, validate dữ liệu và deduplicate theo post ID.
+- Phân biệt hydration với persistence status; bổ sung memory-only warning, saved-with-warning, recovery confirmation và Clear All Bookmarks.
+- Xóa năm SVG boilerplate khỏi `public/`, cập nhật README và tài liệu hóa yêu cầu network khi build.
+- Theo báo cáo Phase 9B, Quality Score sau remediation là 85/100; đây là kết quả được ghi nhận ở giai đoạn đó.
 
-- Báo cáo này không khẳng định đã đối chiếu chính thức với Chương III vì tài liệu Chương III không có trong các tài liệu tham chiếu hiện tại.
-
-### 9.2. Khắc phục các vấn đề và tối ưu hóa — Phase 9B
-- Bổ sung runtime validation cho `Post`, `PostsResponse` và danh sách tags tại `src/lib/api/post-validation.ts`.
-- Tạo `fetchValidatedJson()` tại `src/lib/api/post-fetch.ts` để dùng chung cho Posts API và Search; phân loại lỗi network, HTTP, invalid JSON và invalid response.
-- Cập nhật `src/lib/api/posts.ts` và `src/lib/api/search.ts` để dùng shared fetch utility, giữ nguyên `force-cache`, ISR 30 giây và `no-store` theo từng route.
-- Tách logic LocalStorage vào `src/lib/reading-list-storage.ts`.
-- Dùng key hiện tại `techpulse_saved_posts`, hỗ trợ migration từ `techpulse-reading-list`, validate bookmark, bỏ duplicate theo ID và giữ dữ liệu legacy nếu migrate thất bại.
-- Reading List phân biệt trạng thái `loading`, `available`, `memory-only`, `recovery-required` và `saved-with-warning`; trạng thái hydration được quản lý riêng.
-- Bổ sung `clearAllBookmarks`, cảnh báo khi chỉ lưu trong bộ nhớ và xác nhận trước khi reset dữ liệu hỏng.
-- Xóa năm SVG boilerplate từ Create Next App khỏi `public/`.
-- Cập nhật README về Node.js, cách chạy test, rendering strategy, API và yêu cầu network trong production build.
-
-### 9.3. Automated Regression Tests
-- Sử dụng Node.js built-in test runner, không bổ sung dependency kiểm thử.
+### 9.3. Automated Regression Testing
+- Automated suite dùng Node.js built-in test runner, không cài thêm dependency.
 
 |File|Phạm vi kiểm tra|
 |------|------|
-|`tests/api-validation.test.mjs`|Runtime validators, fetch options, API error mapping, 404 handling, cache contract và Search request|
-|`tests/reading-list-storage.test.mjs`|Parse dữ liệu, deduplication, migration, storage failures, recovery và reset behavior|
+|`tests/api-validation.test.mjs`|Runtime validation, fetch options, lỗi HTTP/JSON/network, 404, cache contract và Search request|
+|`tests/reading-list-storage.test.mjs`|Parsing, deduplication, migration, bảo toàn dữ liệu, storage failure và recovery/reset|
 
-- Bộ test gồm 36 automated tests theo kết quả được ghi nhận ở Phase 9C; lệnh chạy trên Windows:
-```shell
-pnpm.cmd test
-```
-- Kết quả đã được báo cáo tại lượt Phase 9C: **36 passed, 0 failed, 0 skipped**. Đây là kết quả lịch sử được ghi nhận, không phải lần chạy mới trong quá trình biên tập báo cáo này.
-- Theo báo cáo remediation Phase 9B, Quality Score sau khắc phục là 85/100. Điểm này được trích dẫn từ báo cáo Phase 9B, không phải kết quả tính lại trong tài liệu này.
+- Kết quả chạy trong Phase 9D:
 
-### 9.4. Cập nhật giao diện bằng Google Stitch — UI Redesign
-- Xây dựng design brief theo hướng Minimalist Editorial, tạo sáu HTML prototypes bằng Google Stitch và tích hợp thiết kế vào ứng dụng Next.js hiện có.
-- Prototype được dùng làm tài liệu tham khảo giao diện; dữ liệu thật, Data Layer, Global State và Rendering Strategy của ứng dụng tiếp tục được sử dụng.
-
-|Prototype|Khu vực giao diện và component liên quan|
-|------|------|
-|`design/stitch/01_homepage_desktop.html`|Homepage, `HeroBanner`, `TagBar`, `PostCard`|
-|`design/stitch/02_post_detail_desktop.html`|Post detail, `Badge`, `BookmarkButton`|
-|`design/stitch/03_cryptocurrency_market_desktop.html`|Market, bảng tài sản và `MarketErrorState`|
-|`design/stitch/04_search_results_desktop.html`|Search, `SearchInput`, `SearchResults`, `SkeletonCard`|
-|`design/stitch/05_reading_list_bookmarkdrawer_desktop.html`|Navbar và `BookmarkDrawer`|
-|`design/stitch/06_system_states_desktop.html`|Storage warning, recovery, empty và error states|
-
-- Tích hợp palette và design tokens trong `src/app/globals.css` bằng Tailwind CSS 4 `@theme`.
-- Dùng font Inter qua `next/font/google`, SVG Icon component cục bộ tại `src/components/ui/Icon.tsx` và `NavLinks` có active route.
-- `BookmarkDrawer` và hộp xác nhận recovery dùng native `<dialog>`; trạng thái persistence được hiển thị riêng với hydration status.
-- Cập nhật responsive layout trên các trang, cards, navigation, search, market và Reading List.
-- Việc đối chiếu source với design files xác nhận các thành phần chính đã được triển khai. Visual fidelity chưa được xác minh bằng screenshot hoặc browser review đầy đủ.
-
-### 9.5. Kiểm thử tổng thể và Regression Testing
-- Bảng dưới đây tổng hợp kết quả được ghi nhận ở các lượt kiểm thử Phase 9B, Phase 9C và UI Redesign. Không xem các kết quả lịch sử này là lần xác minh mới.
-
-|Nội dung kiểm thử|Kết quả được ghi nhận|Ghi chú|
+|Check|Kết quả|Bằng chứng|
 |------|------|------|
-|Automated regression tests|36 passed, 0 failed, 0 skipped|Node.js test runner; kết quả Phase 9C|
-|TypeScript|Đạt|Kết quả được báo cáo sau remediation/UI Redesign|
-|ESLint|Đạt|Kết quả được báo cáo sau remediation/UI Redesign|
-|Production build|Đạt|Kết quả được báo cáo sau remediation/UI Redesign|
-|Dependency audit|Chưa xác minh kết quả cụ thể|Không có dependency mới được thêm trong các thay đổi được đối chiếu; không có báo cáo advisory hoặc log audit để xác nhận kết quả|
-|HTTP smoke tests|Đạt cho các route đã kiểm tra|Không thay thế browser interaction testing|
-|Rendering regression|Đạt theo source/build review đã báo cáo|Homepage SSG, Post Detail ISR, Market SSR và Search CSR được giữ nguyên|
-|Source review và logic tests|Đã thực hiện|Không tương đương kiểm thử giao diện trong trình duyệt|
-|Browser tests sau UI Redesign|Chưa xác minh đầy đủ|Cần kiểm thử lại sau thay đổi giao diện|
+|`pnpm.cmd test`|PASS — 36 passed, 0 failed, 0 skipped|Exit code 0; 36 tests, 0 suites, 0 cancelled|
+|`pnpm.cmd exec tsc --noEmit`|PASS|Exit code 0|
+|`pnpm.cmd exec eslint src`|PASS|Exit code 0|
+|`pnpm.cmd run build`|PASS khi outbound network được phép|Exit code 0; route markers được xác nhận|
+|`pnpm.cmd audit`|PASS — No known vulnerabilities found|Exit code 0|
+|`git diff --check`|PASS|Không có whitespace error trong diff cuối|
 
-- Trước UI Redesign, người dùng xác nhận bốn trang chính hoạt động bình thường. Kết quả đó không được xem là xác minh giao diện sau redesign.
-- Theo kết quả UI Redesign gần nhất, automated tests, TypeScript, ESLint, production build và HTTP smoke tests đều đạt; visual review và browser interaction vẫn chưa được xác minh đầy đủ.
+- Test runner phát warning `MODULE_TYPELESS_PACKAGE_JSON` khi nạp TypeScript module. Warning không làm test thất bại; không đổi module mode để loại bỏ warning này.
+- Lần build trong sandbox compile và type-check thành công nhưng prerender `/post/1` không kết nối được DummyJSON (`EACCES`). Build chạy lại với outbound access và hoàn tất thành công. Đây là giới hạn môi trường network, không phải lỗi compile hoặc type.
+- Không thay đổi `package.json` hoặc `pnpm-lock.yaml`.
 
-### 9.6. Responsive, Accessibility và Performance
-- Các hạng mục cần kiểm tra trên trình duyệt sau UI Redesign:
-  - Responsive tại 375px, 768px và 1440px.
-  - Mở/đóng BookmarkDrawer, thao tác bookmark và Clear All.
-  - LocalStorage persistence, migration và recovery confirmation.
-  - Search debounce, retry và request cancellation.
-  - Keyboard navigation, focus management và accessibility.
-  - Hydration và các trạng thái lỗi/empty trong giao diện.
-  - Lighthouse và performance metrics.
-- Chưa có kết quả Lighthouse hoặc số liệu performance được xác nhận trong báo cáo hiện tại.
+### 9.4. Final Architecture Review
+- Dự án dùng Next.js App Router, TypeScript strict mode, alias `@/*` trỏ tới `src/*`, và Tailwind CSS 4 theme tokens trong `src/app/globals.css`.
+- Root Layout là Server Component; `ReadingListProvider` bao các route. Client Components được dùng ở nơi cần React hooks, browser APIs hoặc tương tác.
+- Data Layer được tách tại `src/lib/api/`; response của Posts/Search được validate runtime. Crypto API kiểm tra response trước khi hiển thị.
+- Reading List dùng React Context, LocalStorage migration, persistence status và recovery flow.
+- Source review không tìm thấy production mock data, temporary test routes, prototype demo scripts hoặc Tailwind CDN. `public/` không còn SVG boilerplate được xác nhận là không dùng.
+- `NEXT_PUBLIC_POSTS_API_URL` là public endpoint; `CRYPTO_API_URL` chỉ được đọc ở server. Git chỉ track `.env.example`; không phát hiện API secret trong source hoặc file env được track.
+- Shared UI gồm Navbar/NavLinks, Footer, PostCard, Badge, local SVG Icon, native dialog cho BookmarkDrawer và recovery flow, cùng Stitch design tokens và Inter.
 
-### 9.7. Trạng thái nghiệm thu dự án
-- Các chức năng chính của TechPulse đã được triển khai qua Phase 1–8.
-- Phase 9A và Phase 9B đã hoàn thành theo các báo cáo tương ứng; automated regression tests đã có kết quả được ghi nhận.
-- UI Redesign đã được tích hợp vào source; visual review và browser interaction sau redesign chưa hoàn tất.
-- Phase 9C cần hoàn tất kiểm thử trình duyệt sau redesign. Phase 9D chưa được thực hiện.
-- Dự án chưa được tuyên bố nghiệm thu toàn bộ.
+### 9.5. Requirement Compliance Baseline
+
+|Requirement ID|Requirement baseline|Implementation và evidence|Status|
+|------|------|------|------|
+|BASE-01|Homepage hiển thị tags và sáu bài viết nổi bật|`force-static`, `Promise.all()`, `force-cache`, PostCard; production build marker `○`|PASS — baseline|
+|BASE-02|Post detail có ISR và 404 đúng|ID 1–5 prerender; on-demand route; 30 giây; 404 smoke test|PASS — baseline|
+|BASE-03|Market lấy dữ liệu theo request|`force-dynamic`, CoinPaprika, `no-store`, rank Top 10, timestamp và error/empty/retry states|PASS — baseline|
+|BASE-04|Search hoạt động phía client|Debounce 400 ms, AbortController, runtime validation và các trạng thái search|PASS — baseline|
+|BASE-05|Reading List lưu trữ và phục hồi an toàn|Migration, validation, persistence status, recovery UI và regression tests|PASS — baseline|
+|BASE-06|Giao diện responsive và có hỗ trợ bàn phím|Các nhóm manual tests 375px/768px/1440px và accessibility được người dùng xác nhận|PASS — user-confirmed|
+
+### 9.6. Final Rendering và HTTP Verification
+- Production build xác nhận route output:
+```text
+○ /
+├ ○ /_not-found
+├ ƒ /market
+├   /post/[id]
+│ ├ ● /post/1
+│ ├ ● /post/2
+│ ├ ● /post/3
+│ └ ● [+2 more paths]
+└ ○ /search
+```
+
+|Route|Strategy|Evidence|Status|
+|------|------|------|------|
+|`/`|SSG|`force-static`, `Promise.all()`, `force-cache`, build marker `○`|PASS|
+|`/post/[id]`|ISR|IDs 1–5 prerender, `dynamicParams = true`, revalidate 30 giây|PASS|
+|`/market`|SSR|`force-dynamic`, `no-store`, build marker `ƒ`|PASS|
+|`/search`|CSR|Client Component, debounce 400 ms, AbortController; initial shell marker `○`|PASS|
+
+- HTTP smoke tests trên production server với outbound network:
+
+|Request|Kết quả|
+|------|------|
+|`/`, `/post/1`, `/post/5`, `/post/6`, `/market`, `/search`|HTTP 200|
+|`/post/999999`|HTTP 404|
+|`/market` cache header|`private, no-cache, no-store, max-age=0, must-revalidate`|
+|`/post/200` lần đầu|HTTP 200, `x-nextjs-cache: MISS`, `s-maxage=30`|
+|`/post/200` lần hai|HTTP 200, `x-nextjs-cache: HIT`|
+|`/post/200` sau hơn 30 giây|HTTP 200, `x-nextjs-cache: STALE`|
+|`/post/200` sau background regeneration|HTTP 200, `x-nextjs-cache: HIT`|
+
+- On-demand ISR sequence MISS → HIT → STALE → HIT được xác minh trực tiếp trong lượt Phase 9D.
+- Production server được khởi động trên cổng 3000 sau khi xác nhận cổng trống và đã được dừng sau kiểm thử.
+
+### 9.7. Browser và Manual Testing
+
+|Nhóm kiểm thử|Kết quả|Phương thức xác minh|
+|------|------|------|
+|Visual Review sau UI Redesign|PASS|User-confirmed manual browser testing|
+|Reading List và BookmarkDrawer|PASS|User-confirmed manual browser testing|
+|Search Advanced Testing|PASS|User-confirmed manual browser testing|
+|LocalStorage Migration và Persistence|PASS|User-confirmed manual browser testing|
+|Responsive 375px, 768px, 1440px|PASS|User-confirmed manual browser testing|
+|Accessibility và Keyboard Navigation|PASS|User-confirmed manual browser testing|
+|Hydration và Runtime Console|PASS|User-confirmed manual browser testing|
+
+- Đây là kết quả cấp nhóm chức năng; không có log từng test case, screenshot, network trace hoặc screen-reader output.
+
+### 9.8. Lighthouse Results
+
+|Route — Desktop|Performance|Accessibility|Best Practices|SEO|
+|------|------:|------:|------:|------:|
+|Homepage|91|100|100|100|
+|Post Detail|100|100|100|100|
+|Market|100|100|100|100|
+|Search|100|100|100|100|
+|Average|97.75|100|100|100|
+
+|Category — Mobile|Score|
+|------|------:|
+|Performance|98|
+|Accessibility|100|
+|Best Practices|100|
+|SEO|100|
+
+- Tất cả điểm được cung cấp đạt mục tiêu đề xuất từ 90 trở lên.
+- Không có Lighthouse Mobile breakdown theo route, Core Web Vitals field data hoặc số liệu FCP, LCP, CLS, TBT, INP.
+- Lighthouse scores không thay thế xác minh accessibility đầy đủ hoặc dữ liệu field thực tế.
+
+### 9.9. Previous Finding Closure
+
+|Finding|Vấn đề ban đầu|Khắc phục|Xác minh|Trạng thái cuối|
+|------|------|------|------|------|
+|FA-01|Thiếu runtime validation|Validators cho Post, PostsResponse và tags|API regression tests, source review|RESOLVED|
+|FA-02|Migration/storage có nguy cơ mất dữ liệu|Ghi key mới trước khi dọn legacy; bảo toàn dữ liệu khi storage lỗi|Migration và failure tests; manual confirmation|RESOLVED|
+|FA-03|Persistence/recovery chưa rõ|Persistence status riêng hydration, warning và recovery confirmation|Storage tests; user-confirmed manual testing|RESOLVED|
+|FA-04|SVG boilerplate không sử dụng|Xóa năm SVG mặc định|Source tree và Git history|RESOLVED|
+|FA-05|Build phụ thuộc outbound network chưa được ghi rõ|Tài liệu hóa DummyJSON/Google Fonts network needs|README và build fail-then-pass evidence|RESOLVED — limitation documented|
+|FA-06|Thiếu automated regression coverage|Bổ sung API và storage test suites|36 tests pass trong lượt này|RESOLVED|
+
+### 9.10. Security, Performance và Maintainability
+- `pnpm.cmd audit` không tìm thấy vulnerability đã biết.
+- Runtime validation, LocalStorage integrity handling và error mapping được xác minh qua source review và automated tests.
+- Không phát hiện secret trong source hoặc file environment được Git track.
+- Build phụ thuộc outbound access đến DummyJSON; `next/font/google` cần Google Fonts nếu font chưa được cache.
+- `MODULE_TYPELESS_PACKAGE_JSON` là warning không chặn test; không đổi module mode.
+- Lighthouse scores là kết quả người dùng cung cấp, không phải Core Web Vitals field data.
+
+### 9.11. Final Quality Score
+- Điểm dưới đây được đánh giá độc lập dựa trên source review, automated checks, production build/HTTP tests và manual/Lighthouse results được người dùng xác nhận. Đây là Project Quality Score, không phải Lighthouse score.
+
+|Category|Phase 9C|Final|Maximum|Lý do|
+|------|------:|------:|------:|------|
+|Architecture and Configuration|13|14|15|Cấu hình và route strategy rõ; thiếu Chương III để đối chiếu chính thức|
+|Code Quality and Maintainability|13|14|15|ESLint pass, shared utilities, không phát hiện regression; manual test detail chưa có log|
+|TypeScript and Type Safety|9|9|10|Strict type-check pass và API validators có automated coverage|
+|React and Global State|13|14|15|Migration, persistence, recovery và interaction groups được kiểm tra|
+|Rendering and Data Fetching|19|19|20|Build markers, HTTP status, cache headers và ISR sequence đã xác minh|
+|UI/UX and Accessibility|9|14|15|Manual groups pass, Lighthouse Accessibility 100; thiếu evidence test chi tiết và mobile theo route|
+|Testing and Security|9|9|10|36 tests pass và dependency audit sạch; chưa có log chi tiết từng browser case|
+|**Total**|**85**|**93**|**100**|**Final score đề xuất**|
+  

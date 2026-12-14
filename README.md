@@ -1,42 +1,61 @@
-﻿# TechPulse
+# TechPulse
 
 ## Project Overview
 
-TechPulse is a technology news and cryptocurrency market tracking platform built with Next.js App Router. It includes a statically generated homepage, incrementally revalidated post details, a server-rendered crypto market, client-side article search, and a browser-persisted reading list.
+TechPulse is a technology news and cryptocurrency market tracking platform built with Next.js App Router. It provides a statically generated homepage, incrementally revalidated post details, a server-rendered crypto market, client-side article search, and a browser-persisted reading list.
+
+## Features
+
+- Homepage with API-provided topic tags and six featured posts.
+- Post detail pages with on-demand generation and 30-second revalidation.
+- Live top-10 cryptocurrency market data from CoinPaprika.
+- Client-side article search with debounce, cancellation, and loading/error states.
+- Shared Reading List with LocalStorage migration, persistence warnings, and recovery flow.
+- Responsive interface based on the project's Stitch design references.
 
 ## Technology Stack
 
 - Next.js 16.5.0 with App Router
 - React and React DOM 19.3.1
-- TypeScript
+- TypeScript (strict mode)
 - Tailwind CSS 4.3.3
-- pnpm 12.23.0 (the repository includes `pnpm-lock.yaml`)
-- DummyJSON Posts API for article and tag data
-- CoinPaprika API for cryptocurrency market data
-- Node.js built-in test runner for API and storage regression tests (no additional test dependencies)
+- pnpm 12.23.0 (`pnpm-lock.yaml`)
+- DummyJSON Posts API and CoinPaprika API
+- Node.js built-in test runner; no additional test dependency
+
+## UI Design System
+
+- Design references: `design/stitch/01_homepage_desktop.html` through `06_system_states_desktop.html`.
+- Inter is loaded through `next/font/google`.
+- Color, typography, spacing, and shape tokens are defined in `src/app/globals.css` using Tailwind CSS 4 `@theme`.
+- Shared UI includes local SVG icons, active route navigation, responsive layouts, and native dialog-based bookmark and recovery flows.
 
 ## Project Structure
 
 ```text
 src/
 ├── app/                 # App Router pages, root layout, and global styles
+│   ├── market/          # Market page, error state, and error boundary
+│   ├── post/[id]/       # Post detail and not-found UI
+│   └── search/          # Search page
 ├── components/
-│   ├── common/          # Navbar and Footer
-│   ├── features/        # Homepage cards, bookmarks, hero, tags, search input
-│   └── ui/              # Shared UI elements
-├── context/             # Reading list state and LocalStorage persistence
-├── hooks/               # Reusable React hooks
-├── lib/api/             # API access and data fetching
-├── types/               # Article and cryptocurrency data types
-└── utils/               # Formatting helpers
+│   ├── common/          # Navbar, NavLinks, Footer
+│   ├── features/        # Hero, tags, cards, bookmarks, search, storage status
+│   └── ui/              # Badge, Icon, SkeletonCard
+├── context/             # ReadingListContext
+├── hooks/               # useDebounce
+├── lib/
+│   ├── api/             # Posts, validation, shared fetch, Search, Crypto
+│   └── reading-list-storage.ts
+├── types/               # Post and cryptocurrency types
+└── utils/               # Formatters
 ```
 
-## Prerequisites
+## Prerequisites and Installation
 
-- Node.js 20.9 or newer
-- pnpm 12.23.0
-
-Enable pnpm through Corepack if needed, then install dependencies:
+- Node.js 20.9 or newer for the application.
+- Node.js 22.18 or newer for the test runner's native TypeScript type stripping.
+- pnpm 12.23.0.
 
 ```bash
 corepack enable
@@ -45,37 +64,28 @@ pnpm install
 
 ## Environment Variables
 
-Copy `.env.example` to `.env.local` for local configuration. The example file contains placeholders and public endpoints only; do not put secrets in `NEXT_PUBLIC_*` variables.
+Copy `.env.example` to `.env.local` for local configuration. The example contains public endpoints only. Do not place secrets in `NEXT_PUBLIC_*` variables.
 
-| Variable | Purpose | Default / current status |
+| Variable | Purpose | Default |
 |---|---|---|
-| `NEXT_PUBLIC_POSTS_API_URL` | DummyJSON base URL used by the post data layer | Defaults to `https://dummyjson.com` |
-| `CRYPTO_API_URL` | Server-side CoinPaprika base URL | Defaults to `https://api.coinpaprika.com/v1` |
+| `NEXT_PUBLIC_POSTS_API_URL` | DummyJSON base URL used by the post data layer and browser search | `https://dummyjson.com` |
+| `CRYPTO_API_URL` | Server-side CoinPaprika base URL | `https://api.coinpaprika.com/v1` |
 
-`.env.local` and other environment files remain ignored by Git. `.env.example` is allowed to be tracked.
+Environment files are ignored by Git except `.env.example`.
 
-## Development
+## Development and Quality Checks
 
 ```bash
 pnpm dev
-```
-
-Open [http://localhost:3000](http://localhost:3000).
-
-## Type Checking and Linting
-
-```bash
 pnpm exec tsc --noEmit
 pnpm exec eslint src
-```
-
-## Automated Tests
-
-```bash
 pnpm test
+pnpm audit
 ```
 
-The tests use Node.js's built-in test runner and directly import TypeScript modules. Use Node.js 22.18 or newer to run them with native TypeScript type stripping; the application itself supports Node.js 20.9 or newer. Tests use mocked fetch and in-memory storage and do not access browser bookmarks.
+On Windows, the verified commands were run with the `.cmd` suffix, for example `pnpm.cmd test`.
+
+The automated suite uses Node.js's built-in test runner. It covers API validation and error mapping, cache/request options, LocalStorage parsing and migration, persistence failures, and recovery. Tests use mocked fetch and in-memory storage; they do not replace browser interaction testing.
 
 ## Production Build and Start
 
@@ -84,39 +94,42 @@ pnpm run build
 pnpm start
 ```
 
-The production build should report `/` with the `○ (Static)` marker.
-
-The build needs outbound network access to DummyJSON while generating static homepage and post data. If the configured `next/font/google` fonts are not already available to the build environment, Google Fonts also needs to be reachable during the build. CI and deployment build environments must allow these requests. The Market route fetches live data from CoinPaprika on each server request. Upstream failures are surfaced by the relevant route; the application does not substitute mock production data.
+The build requires outbound access to DummyJSON while generating static homepage and post data. If `next/font/google` fonts are not cached, Google Fonts must also be reachable. Deployment and CI build environments must allow these requests. The Market route fetches live CoinPaprika data on each request; upstream failures are surfaced rather than replaced with mock production data.
 
 ## API Endpoints
 
-The homepage currently requests data from DummyJSON:
+The post data layer uses DummyJSON:
 
-- `GET /posts/tag-list` — topic tags
-- `GET /posts?limit=6&sortBy=views&order=desc` — six featured posts
-- `GET /posts/{id}` — article details, cached with 30-second revalidation
-- `GET /posts/search?q={keyword}` — browser-side article search (no-store)
+- `GET /posts/tag-list` — topic tags.
+- `GET /posts?limit=6&sortBy=views&order=desc` — six featured posts.
+- `GET /posts/{id}` — post detail.
+- `GET /posts/search?q={keyword}` — browser-side search.
 
-The post data layer uses `cache: "force-cache"` for the homepage and 30-second revalidation for detail pages. The market route requests `GET https://api.coinpaprika.com/v1/tickers` on each server request with `cache: "no-store"`, sorts by rank, and displays up to 10 assets.
-
-The post API boundary validates unknown response data at runtime, including posts, post collections, and tags. Search uses the same post validators while retaining `no-store` and request cancellation.
-
-The reading list distinguishes empty, malformed, and missing storage data. Migration writes validated legacy bookmarks to the current key before cleanup, retains recoverable raw data after failures, and deduplicates by post ID. When persistence cannot be confirmed, the UI reports memory-only changes or a recovery action separately from hydration status.
+The Market route requests `GET https://api.coinpaprika.com/v1/tickers`, sorts assets by rank, and displays up to 10 assets. Post API responses are validated at runtime; Search shares the validators while retaining `no-store` and request cancellation.
 
 ## Rendering Strategies
 
-- **Homepage (`/`): SSG — implemented.** It is a Server Component, fetches tags and featured posts in parallel, and is statically rendered.
-- **Post detail (`/post/[id]`): ISR — implemented.** IDs 1–5 are prerendered at build time; other valid IDs are generated on demand and cached. The detail fetch revalidates after 30 seconds, and missing articles render the route's Not Found page.
-- **Market (`/market`): SSR — implemented.** It fetches CoinPaprika tickers on each request without the Next.js Data Cache, then renders the top 10 ranked assets and server render time. Empty data and API failures have separate states.
-- **Search (`/search`): CSR — implemented.** The client debounces input by 400 ms, calls DummyJSON from the browser with `no-store`, validates API responses, cancels obsolete requests, and displays loading, success, empty, and error states.
+- **Homepage (`/`): SSG.** Server Component, `force-static`, tags and featured posts fetched in parallel, API fetches use `force-cache`.
+- **Post detail (`/post/[id]`): ISR.** IDs 1–5 prerender at build time; other valid IDs are generated on demand. Revalidation is 30 seconds. Invalid or missing posts return Not Found.
+- **Market (`/market`): SSR.** `force-dynamic` and `no-store`; displays the top 10 ranked assets, server timestamp, empty state, and error/retry state.
+- **Search (`/search`): CSR.** Client Component with 400 ms debounce, `AbortController`, runtime validation, and loading, success, empty, and error states. The initial route shell is statically generated.
 
-## Development Progress
+## Reading List Storage
 
-- Phases 1–4: project foundation, shared components, and reading list foundation completed.
-- Phase 5: homepage SSG completed, including the hero, topic bar, featured posts, and bookmark integration.
-- Post-audit remediation: LocalStorage migration and validation, Clear All Bookmarks, shared footer, project metadata, environment example tracking, and this README have been addressed.
-- Phase 6: Post Detail ISR implemented with build-time prerendering for IDs 1–5, on-demand static generation for other valid IDs, 30-second revalidation, and Not Found handling.
-- Phase 7: Crypto Market SSR implemented with CoinPaprika, no-store fetching, Top 10 ranking, formatters, and error handling.
-- Phase 8: client-side article search with `useDebounce`, `SearchInput`, `SearchResults`, and `SkeletonCard`; includes a 400 ms debounce, request cancellation, runtime response validation, retry, loading/empty/error states, and Reading List integration.
-- Phase 8 verification: TypeScript, ESLint, production build, and an HTTP 200 smoke test for the initial `/search` shell passed. Browser interaction, debounce timing, responsive layouts, bookmarks, LocalStorage, and hydration remain unverified because no browser was available.
-- Phase 9B: runtime API validation, safer reading-list migration and persistence status, and automated API/storage regression tests are implemented. Run `pnpm test` alongside type checking, linting, and the production build. Browser interaction, responsive layouts, accessibility, and hydration still require Phase 9C verification.
+The current LocalStorage key is `techpulse_saved_posts`; the app migrates valid data from the legacy `techpulse-reading-list` key. Migration validates and deduplicates posts, writes the current key before removing the legacy key, and preserves recoverable data when storage operations fail. The UI distinguishes hydration from persistence status and offers a recovery confirmation for corrupted data.
+
+## Final Verification Status
+
+The final automated checks in Phase 9D passed: 36 tests, TypeScript, ESLint, production build, and dependency audit. The test runner reports a non-blocking `MODULE_TYPELESS_PACKAGE_JSON` warning while importing TypeScript modules.
+
+The user confirmed post-redesign browser checks for Visual Review, Reading List, Search, LocalStorage migration, responsive widths (375px, 768px, 1440px), accessibility/keyboard navigation, and hydration/runtime console. Lighthouse results supplied by the user were Desktop averages of 97.75 Performance and 100 for Accessibility, Best Practices, and SEO; Mobile category scores were 98, 100, 100, and 100 respectively. These are user-provided results, not Lighthouse runs performed by this README update.
+
+## Known Limitations and Acceptance Status
+
+- The official Chapter III specification and `docs/requirements.md` were not present for a complete formal compliance audit.
+- Lighthouse Mobile scores were not provided per route; field Core Web Vitals were not measured.
+- Detailed logs/screenshots for individual manual test cases were not supplied.
+- Production build depends on outbound access to DummyJSON and, when fonts are uncached, Google Fonts.
+- Phase 9D is conditionally ready for formal acceptance; this status is not a declaration of final acceptance against the missing official specification.
+
+For detailed phase history and verification evidence, see `docs/implementation-report.md`.
