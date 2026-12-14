@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import Badge from "@/components/ui/Badge";
 import BookmarkButton from "@/components/features/BookmarkButton";
 import { getPostById } from "@/lib/api/posts";
+import Icon from "@/components/ui/Icon";
 
 export const dynamic = "force-static";
 export const dynamicParams = true;
@@ -38,20 +39,20 @@ export default async function PostPage({ params }: PostDetailPageProps) {
   }
 
   return (
-    <article className="mx-auto w-full max-w-4xl">
-      <header>
-        <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
+    <article className="mx-auto w-full max-w-3xl rounded-card border border-outline-variant bg-surface-container-lowest p-space-md sm:p-space-xl">
+      <header className="mb-space-lg">
+        <div className="mb-space-xl flex flex-wrap items-center justify-between gap-space-md">
           <Link
             href="/"
-            className="inline-flex min-h-10 items-center rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition-colors hover:border-blue-300 hover:text-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+            className="inline-flex min-h-10 items-center gap-space-xs rounded-button px-space-sm text-label-md text-on-surface-variant transition-colors hover:bg-surface-container-low hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           >
-            <span aria-hidden="true" className="mr-2">←</span>
+            <Icon name="arrowLeft" className="h-[18px] w-[18px]" />
             Back to Home
           </Link>
           <BookmarkButton post={post} size="lg" />
         </div>
 
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap items-center gap-space-sm">
           {post.tags.map((tag) => (
             <Badge key={tag} variant="info">
               {tag}
@@ -59,32 +60,41 @@ export default async function PostPage({ params }: PostDetailPageProps) {
           ))}
         </div>
 
-        <h1 className="mt-6 text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl lg:text-5xl">
+        <h1 className="mt-space-lg text-headline-lg-mobile text-on-surface sm:text-headline-lg">
           {post.title}
         </h1>
 
-        <dl className="mt-6 flex flex-wrap gap-x-6 gap-y-3 border-b border-slate-200 pb-6 text-sm text-slate-600">
+        <dl className="mt-space-lg flex flex-wrap gap-x-space-lg gap-y-space-sm border-t border-outline-variant pt-space-md text-label-md text-on-surface-variant">
           <div className="flex gap-1.5">
-            <dt className="font-medium text-slate-900">Author</dt>
+            <dt className="font-semibold text-on-surface">Author</dt>
             <dd>#{post.userId}</dd>
           </div>
           <div className="flex gap-1.5">
-            <dt className="font-medium text-slate-900">Views</dt>
-            <dd>{post.views.toLocaleString()}</dd>
+            <dt className="font-semibold text-on-surface">Views</dt>
+            <dd className="inline-flex items-center gap-1">
+              <Icon name="eye" className="h-4 w-4" />
+              {post.views.toLocaleString()}
+            </dd>
           </div>
           <div className="flex gap-1.5">
-            <dt className="font-medium text-slate-900">Likes</dt>
-            <dd>{post.reactions.likes.toLocaleString()}</dd>
+            <dt className="font-semibold text-on-surface">Likes</dt>
+            <dd className="inline-flex items-center gap-1">
+              <Icon name="thumbUp" className="h-4 w-4" />
+              {post.reactions.likes.toLocaleString()}
+            </dd>
           </div>
           <div className="flex gap-1.5">
-            <dt className="font-medium text-slate-900">Dislikes</dt>
-            <dd>{post.reactions.dislikes.toLocaleString()}</dd>
+            <dt className="font-semibold text-on-surface">Dislikes</dt>
+            <dd className="inline-flex items-center gap-1">
+              <Icon name="thumbDown" className="h-4 w-4" />
+              {post.reactions.dislikes.toLocaleString()}
+            </dd>
           </div>
         </dl>
       </header>
 
-      <section aria-label="Article content" className="mx-auto mt-8 max-w-prose">
-        <p className="whitespace-pre-wrap break-words text-base leading-8 text-slate-700 sm:text-lg sm:leading-9">
+      <section aria-label="Article content" className="mx-auto max-w-prose border-t border-outline-variant pt-space-lg">
+        <p className="whitespace-pre-wrap break-words text-body-lg text-on-surface">
           {post.body}
         </p>
       </section>

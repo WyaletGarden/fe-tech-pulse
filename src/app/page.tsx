@@ -14,45 +14,45 @@ export default async function HomePage() {
   const posts = postsResponse.posts;
 
   return (
-    <div className="space-y-12 sm:space-y-16">
+    <div className="space-y-space-sm">
       <HeroBanner />
 
       <TagBar tags={tags} />
 
       <section aria-labelledby="featured-heading">
-        <div className="mb-6 flex flex-wrap items-end justify-between gap-4 sm:mb-8">
+        <div className="mb-space-lg flex flex-wrap items-end justify-between gap-space-md">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-blue-700">
+            <p className="text-label-sm font-semibold uppercase text-primary">
               Selected for you
             </p>
             <h2
               id="featured-heading"
-              className="mt-1 text-2xl font-semibold tracking-tight text-slate-950 sm:text-3xl"
+              className="mt-space-xs text-headline-sm text-on-surface"
             >
               Featured stories
             </h2>
-            <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-600 sm:text-base">
+            <p className="mt-space-xs max-w-2xl text-body-sm text-on-surface-variant">
               The ideas and developments making an impact across technology.
             </p>
           </div>
           {posts.length > 0 && (
-            <p className="text-sm font-medium text-slate-500">
+            <p className="text-label-sm text-on-surface-variant">
               {posts.length} {posts.length === 1 ? "story" : "stories"}
             </p>
           )}
         </div>
 
         {posts.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-slate-300 bg-white px-6 py-12 text-center">
-            <h3 className="text-lg font-semibold text-slate-900">
+          <div className="rounded-card border border-outline-variant bg-surface-container-lowest px-space-lg py-12 text-center">
+            <h3 className="text-headline-sm text-on-surface">
               No featured stories yet
             </h3>
-            <p className="mt-2 text-sm text-slate-600">
+            <p className="mt-space-xs text-body-sm text-on-surface-variant">
               Check back soon for the latest technology stories.
             </p>
           </div>
         ) : (
-          <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-gutter md:grid-cols-2 lg:grid-cols-3">
             {posts.map((post) => (
               <PostCard key={post.id} post={post} />
             ))}

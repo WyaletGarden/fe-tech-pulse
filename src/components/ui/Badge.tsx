@@ -6,8 +6,8 @@ type BadgeProps = {
 };
 
 const variantStyles = {
-  default: "bg-gray-100 text-gray-700",
-  info: "bg-blue-100 text-blue-700",
+  default: "border border-outline-variant bg-surface-container text-on-surface-variant",
+  info: "bg-primary-fixed text-primary",
 } satisfies Record<NonNullable<BadgeProps["variant"]>, string>;
 
 export default function Badge({
@@ -16,7 +16,7 @@ export default function Badge({
 }: BadgeProps) {
   return (
     <span
-      className={`inline-flex items-center rounded-full px-2.5 py-1 text-xs font-medium ${variantStyles[variant]}`}
+      className={`inline-flex items-center rounded-button px-2 py-0.5 text-label-sm ${variantStyles[variant]}`}
     >
       {children}
     </span>

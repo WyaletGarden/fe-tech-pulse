@@ -36,3 +36,19 @@ Retain qualifying friction even if it is later fixed or worked around; record th
 Before the final response, run one reporting pass. If candidates remain, run `npx --no-install next internal agent-feedback-instructions` once from the directory whose `package.json` declares `next` without piping or truncating its output. Follow its output or error guidance. If a network sandbox blocks it, retry with network access; if it still returns no output, continue normally.
 
 <!-- END:nextjs-agent-feedback -->
+
+## Project Documentation
+
+- `README.md`: Project overview and development instructions.
+- `docs/implementation-report.md`: Implementation progress
+  report covering the development phases of TechPulse.
+- `design/stitch/`: UI design reference files.
+
+When auditing the project:
+- Review the implementation report against the actual source code.
+- Treat the source code as evidence of the current implementation.
+- Identify outdated descriptions and code examples in the report.
+- Distinguish historical implementation steps from the current
+  project state.
+- Do not modify source code solely to match an outdated report.
+- Do not claim that unverified tests have passed.

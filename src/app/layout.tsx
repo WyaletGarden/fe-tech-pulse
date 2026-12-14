@@ -1,18 +1,13 @@
 ﻿import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Inter } from "next/font/google";
 import "./globals.css";
 import { ReadingListProvider } from "@/context/ReadingListContext";
 import Navbar from "@/components/common/Navbar";
 import Footer from "@/components/common/Footer";
 import ReadingListStatus from "@/components/features/ReadingListStatus";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
 });
 
@@ -25,15 +20,13 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
+      <body className={`${inter.variable} antialiased`}>
         <ReadingListProvider>
-          <div className="flex min-h-screen flex-col bg-gray-50 text-gray-900">
+          <div className="flex min-h-screen flex-col bg-background text-on-background">
             <Navbar />
             <ReadingListStatus />
 
-            <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-8">
+            <main className="mx-auto w-full max-w-7xl flex-1 px-6 py-space-xl sm:py-10">
               {children}
             </main>
 

@@ -111,11 +111,6 @@ export function ReadingListProvider({ children }: { children: ReactNode }) {
   const resetCorruptedStorage = () => {
     if (!isHydrated || persistenceStatus !== "recovery-required") return;
 
-    const confirmed = window.confirm(
-      "This will replace unreadable saved bookmark data with an empty list. Continue?"
-    );
-    if (!confirmed) return;
-
     let result;
     try {
       result = resetStoredReadingList(window.localStorage);

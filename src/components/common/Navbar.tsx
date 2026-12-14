@@ -1,40 +1,22 @@
 import Link from "next/link";
 import BookmarkDrawer from "@/components/features/BookmarkDrawer";
-
-const navLinks = [
-  { href: "/", label: "Home" },
-  { href: "/market", label: "Market" },
-  { href: "/search", label: "Search" },
-];
+import NavLinks from "@/components/common/NavLinks";
 
 export default function Navbar() {
   return (
-    <header className="sticky top-0 z-40 border-b border-gray-200 bg-white">
-      <nav
-        aria-label="Main navigation"
-        className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-4"
-      >
+    <header className="sticky top-0 z-40 border-b border-outline-variant bg-surface-container-lowest">
+      <div className="mx-auto grid w-full max-w-7xl grid-cols-[1fr_auto] items-center gap-x-4 px-6 py-2 md:min-h-16 md:grid-cols-[1fr_auto_1fr] md:py-0">
         <Link
           href="/"
-          className="text-2xl font-bold text-blue-600"
+          className="text-2xl font-bold tracking-tight text-on-surface focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
         >
           TechPulse
         </Link>
-
-        <div className="order-3 flex w-full items-center justify-center gap-6 sm:order-none sm:w-auto">
-          {navLinks.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className="text-sm font-medium text-gray-600 transition-colors hover:text-blue-600"
-            >
-              {link.label}
-            </Link>
-          ))}
+        <NavLinks />
+        <div className="col-start-2 row-start-1 justify-self-end md:col-start-3">
+          <BookmarkDrawer />
         </div>
-
-        <BookmarkDrawer />
-      </nav>
+      </div>
     </header>
   );
 }

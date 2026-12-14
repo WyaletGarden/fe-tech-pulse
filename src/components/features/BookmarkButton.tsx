@@ -2,6 +2,7 @@
 
 import { useReadingList } from "@/context/ReadingListContext";
 import type { Post } from "@/types/post";
+import Icon from "@/components/ui/Icon";
 
 interface BookmarkButtonProps {
   post: Post;
@@ -10,13 +11,13 @@ interface BookmarkButtonProps {
 
 const sizeStyles = {
   sm: {
-    button: "gap-2 rounded-md p-2",
-    icon: "h-5 w-5",
+    button: "gap-2 rounded-button p-1.5",
+    icon: "h-[18px] w-[18px]",
     label: "sr-only",
   },
   lg: {
-    button: "gap-2.5 rounded-lg px-4 py-3",
-    icon: "h-6 w-6",
+    button: "gap-space-sm rounded-button px-space-md py-space-sm",
+    icon: "h-5 w-5",
     label: "text-sm font-semibold",
   },
 } satisfies Record<NonNullable<BookmarkButtonProps["size"]>, {
@@ -40,22 +41,9 @@ export default function BookmarkButton({
       disabled={!isHydrated}
       aria-label={bookmarked ? "Remove bookmark" : "Add bookmark"}
       aria-pressed={bookmarked}
-      className={`inline-flex shrink-0 items-center justify-center border border-gray-300 text-gray-600 transition-colors hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 disabled:cursor-not-allowed disabled:opacity-50 ${styles.button}`}
+      className={`inline-flex shrink-0 items-center justify-center border transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-50 ${bookmarked ? "border-primary bg-primary-container text-on-primary" : "border-outline-variant text-on-surface-variant hover:border-outline hover:bg-surface-container-low hover:text-on-surface"} ${styles.button}`}
     >
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 24 24"
-        fill={bookmarked ? "currentColor" : "none"}
-        stroke="currentColor"
-        strokeWidth="1.8"
-        className={styles.icon}
-      >
-        <path
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          d="M6.75 4.75h10.5a1 1 0 0 1 1 1v14l-6.25-3.5-6.25 3.5v-14a1 1 0 0 1 1-1Z"
-        />
-      </svg>
+      <Icon name="bookmark" className={styles.icon} />
       <span className={styles.label}>
         {bookmarked ? "Saved" : "Save article"}
       </span>
