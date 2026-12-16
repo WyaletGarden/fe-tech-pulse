@@ -39,8 +39,9 @@ src/
 │   ├── post/[id]/       # Post detail and not-found UI
 │   └── search/          # Search page
 ├── components/
-│   ├── common/          # Navbar, NavLinks, Footer
-│   ├── features/        # Hero, tags, cards, bookmarks, search, storage status
+│   ├── common/
+│   ├── features/        # Hero, tags, cards, bookmarks,
+│   │                    # search, storage status, market error state
 │   └── ui/              # Badge, Icon, SkeletonCard
 ├── context/             # ReadingListContext
 ├── hooks/               # useDebounce

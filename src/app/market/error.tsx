@@ -1,6 +1,6 @@
 ﻿"use client";
 
-import MarketErrorState from "@/app/market/MarketErrorState";
+import MarketErrorState from "@/components/features/MarketErrorState";
 
 interface MarketErrorProps {
   error: Error & { digest?: string };
